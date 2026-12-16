@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI 협업 현황 — 3안 비교</title>
+<meta name="description" content="피클·제미나이·뮤즈가 같은 요구사항으로 만든 AI 협업 현황 대시보드 3안을 비교하고 열어 보는 런처.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F4F6F8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101214" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23334155' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6' cy='12' r='2.5'/%3E%3Ccircle cx='18' cy='6' r='2.5'/%3E%3Ccircle cx='18' cy='18' r='2.5'/%3E%3Cpath d='M8.3 10.9 15.7 7.1M8.3 13.1l7.4 3.8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root{
+    --bg:#F4F6F8; --surface:#FFFFFF; --surface-2:#F7F9FA; --surface-3:#EEF1F4;
+    --ink:#191F28; --ink-2:#454F5B; --ink-3:#6B7684; --line:#E7EAEE; --line-strong:#D9DEE4;
+    --solid:#334155; --solid-hover:#1E293B; --solid-ink:#FFFFFF;
+    --st-run-bg:#E7EDF5; --st-run-fg:#2F4A68; --st-wait-bg:#F0EDE4; --st-wait-fg:#6B5B36; --st-done-bg:#E5EDE8; --st-done-fg:#33594A;
+    --shadow-card:0 1px 2px rgba(17,24,39,.03);
+    color-scheme:light;
+  }
+  [data-theme="dark"]{
+    --bg:#101214; --surface:#17191C; --surface-2:#1E2126; --surface-3:#262A30;
+    --ink:#F2F4F6; --ink-2:#C2CAD2; --ink-3:#8E98A3; --line:#2A2F36; --line-strong:#3A4048;
+    --solid:#CBD5E1; --solid-hover:#E2E8F0; --solid-ink:#14171A;
+    --st-run-bg:#1E2A3A; --st-run-fg:#A7C0DE; --st-wait-bg:#2E2A1E; --st-wait-fg:#D8C69A; --st-done-bg:#1E2C26; --st-done-fg:#9DC7B0;
+    --shadow-card:none;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{background:var(--bg); color:var(--ink); font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif; font-size:16px; line-height:1.55; letter-spacing:-.01em; -webkit-font-smoothing:antialiased; word-break:keep-all; overflow-wrap:break-word; min-height:100vh}
+  button{font-family:inherit; font-size:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer}
+  a{color:inherit; text-decoration:none}
+  h1,h2,h3,h4,p,ul,ol,dl,dt,dd{margin:0; padding:0}
+  ul,ol{list-style:none}
+  svg{fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round}
+  :focus-visible{outline:3px solid var(--solid); outline-offset:2px; border-radius:8px}
+  .spacer{flex:1}
+  .mono{font-variant-numeric:tabular-nums}
+
+  .topbar{position:sticky; top:0; z-index:30; background:color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter:saturate(180%) blur(14px); -webkit-backdrop-filter:saturate(180%) blur(14px); border-bottom:1px solid var(--line); padding-top:env(safe-area-inset-top)}
+  .topbar-inner{max-width:1180px; margin:0 auto; padding:10px 24px; display:flex; align-items:center; gap:10px}
+  .brand{display:flex; align-items:center; gap:11px; min-width:0}
+  .brand-mark{flex:none; width:36px; height:36px; border-radius:10px; background:var(--solid); color:var(--solid-ink); display:grid; place-items:center}
+  .brand-mark svg{width:20px; height:20px; stroke-width:2}
+  .brand h1{font-size:19px; font-weight:800; letter-spacing:-.03em; line-height:1.25; white-space:nowrap}
+  .brand-sub{font-size:12.5px; color:var(--ink-3); font-weight:400; margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .icon-btn{flex:none; width:42px; height:42px; border-radius:12px; display:grid; place-items:center; border:1px solid var(--line); background:var(--surface); color:var(--ink-2)}
+  .icon-btn:hover{background:var(--surface-2); border-color:var(--line-strong); color:var(--ink)}
+  .icon-btn svg{width:20px; height:20px}
+  .ico-sun{display:none}
+  [data-theme="dark"] .ico-sun{display:block}
+  [data-theme="dark"] .ico-moon{display:none}
+
+  .wrap{max-width:1180px; margin:0 auto; padding:24px 24px 64px}
+  .hero{padding-bottom:18px; border-bottom:1px solid var(--line)}
+  .hero h2{font-size:26px; font-weight:800; letter-spacing:-.04em; line-height:1.25}
+  .hero p{margin-top:8px; font-size:15px; color:var(--ink-2); line-height:1.6; max-width:760px}
+  .hero .live{display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; margin-top:14px; font-size:13.5px; color:var(--ink-3)}
+  .hero .live b{font-weight:700; color:var(--ink-2)}
+  .pill{display:inline-flex; align-items:center; height:26px; padding:0 9px; border-radius:7px; font-size:12.5px; font-weight:700; white-space:nowrap}
+  .pill.run{background:var(--st-run-bg); color:var(--st-run-fg)}
+  .pill.wait{background:var(--st-wait-bg); color:var(--st-wait-fg)}
+  .pill.done{background:var(--st-done-bg); color:var(--st-done-fg)}
+  .drive-link{display:inline-flex; align-items:center; gap:6px; min-height:36px; padding:0 12px; border:1px solid var(--line); border-radius:9px; background:var(--surface); color:var(--ink-2); font-size:13px; font-weight:700}
+  .drive-link:hover{background:var(--surface-2); border-color:var(--line-strong); color:var(--ink)}
+  .drive-link svg{width:16px; height:16px}
+
+  .sec-head{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin:24px 0 12px}
+  .sec-head h3{font-size:18px; font-weight:800; letter-spacing:-.03em}
+  .sec-head .meta{font-size:12.5px; color:var(--ink-3); font-weight:400}
+  .sec-head .push{margin-left:auto; font-size:12.5px; color:var(--ink-3); font-weight:400}
+
+  .plans{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px; align-items:stretch}
+  .plan{background:var(--surface); border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow-card); display:flex; flex-direction:column; padding:16px 18px 16px}
+  .plan-top{display:flex; align-items:center; gap:8px}
+  .maker{font-size:12.5px; font-weight:700; color:var(--ink-3); letter-spacing:.02em}
+  .plan-no{margin-left:auto; font-size:12.5px; font-weight:400; color:var(--ink-3)}
+  .plan h4{margin-top:8px; font-size:20px; font-weight:800; letter-spacing:-.035em; line-height:1.3}
+  .plan .dir{margin-top:6px; font-size:14.5px; font-weight:600; color:var(--ink-2); line-height:1.5}
+  .plan .desc{margin-top:8px; font-size:14px; color:var(--ink-3); line-height:1.6}
+  .plan ul{margin-top:12px; padding-top:10px; border-top:1px solid var(--line); display:flex; flex-direction:column; gap:6px}
+  .plan li{position:relative; padding-left:14px; font-size:13.5px; color:var(--ink-2); line-height:1.55}
+  .plan li::before{content:""; position:absolute; left:0; top:.62em; width:5px; height:5px; border-radius:50%; background:var(--line-strong)}
+  .plan .foot{margin-top:auto; padding-top:14px; display:flex; align-items:center; gap:8px}
+  .open-btn{display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:44px; padding:0 16px; border-radius:11px; background:var(--solid); color:var(--solid-ink); font-size:15px; font-weight:700}
+  .open-btn:hover{background:var(--solid-hover)}
+  .open-btn svg{width:17px; height:17px}
+  .newtab-link{font-size:13px; font-weight:600; color:var(--ink-3); text-decoration:underline; text-underline-offset:3px; text-decoration-color:var(--line-strong); white-space:nowrap}
+  .newtab-link:hover{color:var(--ink-2)}
+
+  .cmp{margin-top:8px; border-top:1px solid var(--line)}
+  .cmp-row{display:grid; grid-template-columns:150px 1fr 1fr 1fr; gap:14px; padding:11px 2px; border-bottom:1px solid var(--line); font-size:13.5px; line-height:1.55}
+  .cmp-row.head{font-size:12.5px; font-weight:700; color:var(--ink-3); letter-spacing:.02em}
+  .cmp-row .k{font-weight:700; color:var(--ink-2); font-size:12.5px}
+  .cmp-row .c{color:var(--ink-2)}
+  .foot-note{margin-top:20px; font-size:12.5px; color:var(--ink-3); line-height:1.7}
+  .foot-note a{text-decoration:underline; text-underline-offset:3px; text-decoration-color:var(--line-strong)}
+
+  @media (max-width: 900px){
+    .plans{grid-template-columns:1fr}
+    .cmp-row{grid-template-columns:96px 1fr 1fr 1fr; gap:8px; font-size:12.5px}
+  }
+  @media (max-width: 620px){
+    .topbar-inner{padding:8px 14px}
+    .brand h1{font-size:17px}
+    .brand-sub{font-size:11.5px}
+    .wrap{padding:16px 14px 52px}
+    .hero h2{font-size:22px}
+    .hero p{font-size:14.5px}
+    .plan{padding:15px 15px 15px}
+    .plan .foot{flex-direction:column; align-items:stretch}
+    .open-btn{min-height:48px; font-size:16px}
+    .newtab-link{align-self:flex-end; padding:4px 2px}
+    .cmp{overflow-x:auto}
+    .cmp-row{grid-template-columns:84px minmax(200px,1fr) minmax(200px,1fr) minmax(200px,1fr); min-width:680px}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.3 10.9 15.7 7.1M8.3 13.1l7.4 3.8"/></svg>
+      </span>
+      <div class="brand-text">
+        <h1>AI 협업 현황 <span style="font-weight:600; color:var(--ink-3)">3안 비교</span></h1>
+        <div class="brand-sub">피클 · 제미나이 · 뮤즈가 같은 요구사항으로 각자 만든 시안</div>
+      </div>
+    </div>
+    <div class="spacer"></div>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="다크 모드로 전환" title="라이트 / 다크">
+      <svg viewBox="0 0 24 24" class="ico-moon"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      <svg viewBox="0 0 24 24" class="ico-sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h2>같은 요구사항, 세 가지 화면</h2>
+    <p>세 안 모두 같은 데이터(<code>data/collabs.json</code>)를 읽습니다. 상태 필터·프로젝트 태그·검색, 상세 드로어(모바일 아래·PC 오른쪽, 스와이프·ESC 닫기), PM 지정과 대상별 전파 버튼(피클·제미나이·뮤즈·챗GPT·모두에게)을 각자의 방식으로 풀었습니다.</p>
+    <p>운영 원칙 — 무거운 조사·초안·반박은 <b>제미나이·뮤즈</b>가 <code>20 AI 에이전트 &gt; 05 AI 협업·대화기록</code> 드라이브 폴더에 업로드하고, <b>피클</b>은 완료된 파일만 읽어 최종 검수·배포를 맡습니다. 민감한 본문은 드라이브에 두고, 화면에는 상태·요약·링크만 둡니다.</p>
+    <div class="live" id="live">
+      <span class="pill run" id="lvRun">진행 중 -</span>
+      <span class="pill wait" id="lvWait">대기·예정 -</span>
+      <span class="pill done" id="lvDone">완료 -</span>
+      <span id="lvTotal">전체 -건</span>
+      <span id="lvUpdated"></span>
+      <span class="spacer"></span>
+      <a class="drive-link" href="https://drive.google.com/drive/folders/1EahBHQln0BkfgKE0NZrCEsX5JezoTnXZ" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 18.5h11a3.5 3.5 0 0 0 .3-7 5 5 0 0 0-9.7-1.2A3.5 3.5 0 0 0 6.5 18.5Z"/></svg>
+        05 AI 협업·대화기록 폴더
+      </a>
+    </div>
+  </section>
+
+  <div class="sec-head">
+    <h3>3안</h3>
+    <span class="meta">열어 보고 쓰기 편한 안을 고르면 됩니다</span>
+  </div>
+
+  <section class="plans" aria-label="3안 목록">
+    <article class="plan">
+      <div class="plan-top"><span class="maker">제미나이 안</span><span class="plan-no">01</span></div>
+      <h4>협업 관제 리스트</h4>
+      <p class="dir">1px 구분선과 3단계 파이프라인을 전면에 둔, 고밀도·고대비 실무 관제형 리스트.</p>
+      <p class="desc">행마다 상태·태그·제목·진행 단계·PM·기준일이 한 줄로 정렬되고, 행 안에서 바로 PM 변경과 전파가 됩니다.</p>
+      <ul>
+        <li>행 왼쪽에 상태·태그, 가운데에 제목·단계·요약, 오른쪽에 PM·날짜를 둔 표형 레이아웃</li>
+        <li>대상 AI별 역할 규칙(피클 절약 원칙)이 자동 내장된 프롬프트 생성기</li>
+        <li>새 협업 등록 패널에서 등록 전 바로 전파, JSON 내보내기</li>
+      </ul>
+      <div class="foot">
+        <a class="open-btn" href="gemini.html">제미나이 안 열기
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13"/><path d="m12.5 6 6 6-6 6"/></svg></a>
+        <a class="newtab-link" href="gemini.html" target="_blank" rel="noopener">새 탭</a>
+      </div>
+    </article>
+
+    <article class="plan">
+      <div class="plan-top"><span class="maker">뮤즈 안</span><span class="plan-no">02</span></div>
+      <h4>협업 릴레이 보드</h4>
+      <p class="dir">지금 바통이 누구 손에 있는지 한 줄로 읽는 릴레이 트랙 중심 보드.</p>
+      <p class="desc">단계를 가로 릴레이로 펼쳐 완료 단계는 체크, 현재 바통만 진하게 표시하고 다음 할 일을 바로 아래에 둡니다.</p>
+      <ul>
+        <li>가로 릴레이 트랙 + “다음 할 일” 한 줄</li>
+        <li>카드·상세·새 요청 어디서든 PM을 바꾸는 세그먼트 버튼(선택값 유지)</li>
+        <li>피클 절약 게이트 — 피클에게는 완료 파일 검수만 요청하는 문구</li>
+      </ul>
+      <div class="foot">
+        <a class="open-btn" href="muse.html">뮤즈 안 열기
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13"/><path d="m12.5 6 6 6-6 6"/></svg></a>
+        <a class="newtab-link" href="muse.html" target="_blank" rel="noopener">새 탭</a>
+      </div>
+    </article>
+
+    <article class="plan">
+      <div class="plan-top"><span class="maker">피클 안</span><span class="plan-no">03</span></div>
+      <h4>카드 보드 — 3열 그리드</h4>
+      <p class="dir">PC 3열·모바일 1열 카드 그리드로 전체 협업을 한눈에 보고, PM·전파는 카드에서 바로.</p>
+      <p class="desc">카드마다 상태·태그·제목·컴팩트 스텝 트랙·다음 할 일·PM 배지·5개 전파 버튼이 들어가고, 상세는 드로어에서 엽니다.</p>
+      <ul>
+        <li>PC 3열 카드 그리드 · 카드 안 구분선 중심, 좌측 띠·2중 박스 없음</li>
+        <li>카드에서 바로 PM 배지·변경과 피클·제미나이·뮤즈·챗GPT·모두에게 전파</li>
+        <li>드로어에 지금 바통·진행 단계·기록·프롬프트 미리보기</li>
+      </ul>
+      <div class="foot">
+        <a class="open-btn" href="pickle.html">피클 안 열기
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13"/><path d="m12.5 6 6 6-6 6"/></svg></a>
+        <a class="newtab-link" href="pickle.html" target="_blank" rel="noopener">새 탭</a>
+      </div>
+    </article>
+  </section>
+
+  <div class="sec-head">
+    <h3>한눈에 비교</h3>
+    <span class="meta">모두 라이트 기본 + 다크 토글 · Pretendard · #F4F6F8 / #334155</span>
+  </div>
+  <section class="cmp" aria-label="3안 비교표">
+    <div class="cmp-row head"><span>구분</span><span>제미나이 안</span><span>뮤즈 안</span><span>피클 안</span></div>
+    <div class="cmp-row"><span class="k">화면 형태</span><span class="c">표형 리스트(가로 1열)</span><span class="c">릴레이 카드(세로 1열)</span><span class="c">카드 그리드(PC 3열 · 모바일 1열)</span></div>
+    <div class="cmp-row"><span class="k">진행 단계</span><span class="c">단계 문자열을 한 줄로 표시</span><span class="c">가로 릴레이 트랙, 현재 바통 강조</span><span class="c">컴팩트 스텝 트랙 + 다음 할 일</span></div>
+    <div class="cmp-row"><span class="k">PM·전파</span><span class="c">행 하단 빠른 버튼 + PM 배지·셀렉트</span><span class="c">PM 세그먼트 + 버튼, 드로어에서도 변경</span><span class="c">카드 하단 PM 배지·셀렉트 + 5개 전파 버튼</span></div>
+    <div class="cmp-row"><span class="k">새 협업 요청</span><span class="c">상단 펼침 패널, 등록 전 전파·목록 추가</span><span class="c">하단 고정 섹션, 첫 단계를 단계별로 쪼개 등록</span><span class="c">상단 펼침 패널, 등록 전 전파·목록 추가</span></div>
+    <div class="cmp-row"><span class="k">드로어</span><span class="c">PC 우측 · 모바일 하단(핸들 스와이프)</span><span class="c">PC 우측 · 모바일 하단(헤더 스와이프)</span><span class="c">PC 우측 · 모바일 하단(헤더·핸들 스와이프)</span></div>
+  </section>
+
+  <p class="foot-note">
+    공통 데이터 <code>data/collabs.json</code> — 항목을 추가하면 3안 모두에 반영됩니다. 민감한 본문·대화 원문은 <a href="https://drive.google.com/drive/folders/1EahBHQln0BkfgKE0NZrCEsX5JezoTnXZ" target="_blank" rel="noopener">20 AI 에이전트 &gt; 05 AI 협업·대화기록</a> 폴더에 둡니다.
+  </p>
+</main>
+
+<script>
+(() => {
+  const KEY = 'ai-collab-launcher-theme';
+  const btn = document.getElementById('themeBtn');
+  function setTheme(dark) {
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    btn.setAttribute('aria-label', dark ? '라이트 모드로 전환' : '다크 모드로 전환');
+    try { localStorage.setItem(KEY, dark ? 'dark' : 'light'); } catch (e) {}
+  }
+  let saved = null; try { saved = localStorage.getItem(KEY); } catch (e) {}
+  setTheme(saved === 'dark');
+  btn.addEventListener('click', () => setTheme(document.documentElement.dataset.theme !== 'dark'));
+
+  fetch('data/collabs.json', { cache: 'no-store' })
+    .then((r) => (r.ok ? r.json() : Promise.reject(new Error(r.status))))
+    .then((json) => {
+      const arr = Array.isArray(json) ? json : (json && json.collabs) || [];
+      const c = { '진행 중': 0, '대기·예정': 0, '완료': 0 };
+      arr.forEach((it) => {
+        let s = it.status;
+        if (s === 'run' || s === '운영 중') s = '진행 중';
+        if (s === 'wait') s = '대기·예정';
+        if (s === 'done') s = '완료';
+        if (c[s] != null) c[s] += 1;
+      });
+      document.getElementById('lvRun').textContent = '진행 중 ' + c['진행 중'];
+      document.getElementById('lvWait').textContent = '대기·예정 ' + c['대기·예정'];
+      document.getElementById('lvDone').textContent = '완료 ' + c['완료'];
+      document.getElementById('lvTotal').textContent = '전체 ' + arr.length + '건';
+      if (json && json.updatedAt) document.getElementById('lvUpdated').textContent = '업데이트 ' + json.updatedAt;
+    })
+    .catch(() => {});
+})();
+</script>
+</body>
+</html>

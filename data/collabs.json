@@ -1,0 +1,96 @@
+{
+  "driveFolderUrl": "https://drive.google.com/drive/folders/1EahBHQln0BkfgKE0NZrCEsX5JezoTnXZ",
+  "driveFolderName": "20 AI 에이전트 > 05 AI 협업·대화기록",
+  "updatedAt": "2026-12-16",
+  "collabs": [
+    {
+      "id": "tarot-ui-20261216",
+      "title": "글반장 타로 2탭·이미지 UI/UX 협의",
+      "tag": "글반장",
+      "status": "완료",
+      "date": "2026-12-16",
+      "pm": "피클 PM",
+      "stage": "제미나이·뮤즈 UI/UX 협의 → 피클 반영·배포 완료",
+      "summary": "제미나이·뮤즈가 타로 2탭 구성과 카드 이미지 방향을 협의했고, 피클이 반영해 배포까지 마쳤습니다.",
+      "detail": "1. 진행 내역\n- 제미나이·뮤즈: `1장 뽑기`(12장 4×3 / 6×2)와 `여러 장 뽑기`(3장 / 5장) 2탭 구성, 카드 이미지·뒷면 UI/UX 협의\n- 피클: 협의 결과만 받아 반영·배포 — themystica.com 22장 로컬 매칭, 딥그린·금색 만다라 SVG 뒷면\n\n2. 남은 것\n- 없음 (운영 중)",
+      "next": "후속 없음 — 완료",
+      "steps": [
+        { "who": "제미나이·뮤즈", "what": "UI/UX 협의", "state": "done" },
+        { "who": "피클", "what": "반영", "state": "done" },
+        { "who": "피클", "what": "배포 완료", "state": "done" }
+      ],
+      "log": [
+        { "when": "2026-12-16", "who": "제미나이·뮤즈", "text": "타로 2탭 구성과 카드 이미지 UI/UX 협의" },
+        { "when": "2026-12-16", "who": "피클", "text": "협의 결과 반영 후 배포 완료" }
+      ],
+      "driveUrl": "https://drive.google.com/drive/folders/1EahBHQln0BkfgKE0NZrCEsX5JezoTnXZ"
+    },
+    {
+      "id": "nyurang-market-insight-v2",
+      "title": "뉴랑마켓 인사이트 v2 정기 협업",
+      "tag": "뉴랑마켓",
+      "status": "진행 중",
+      "date": "2026-12-16~",
+      "pm": "제미나이 PM",
+      "stage": "제미나이·뮤즈 월·수·금 07:00 드라이브 저장 → 피클 07:30 취합 및 대시보드 반영",
+      "summary": "제미나이·뮤즈가 월·수·금 07:00에 시장 조사 결과를 드라이브에 저장하고, 피클이 07:30에 완료 파일만 취합해 대시보드에 반영합니다.",
+      "detail": "1. 정기 루틴\n- 제미나이·뮤즈: 매주 월·수·금 07:00 뉴랑마켓 시장·트렌드 조사 후 드라이브에 저장\n- 피클: 07:30 올라온 완료 파일만 읽어 취합 → 뉴랑마켓 인사이트 대시보드 반영\n\n2. 남은 것\n- 매 회차 조사·저장 반복 운영",
+      "next": "다음 월·수·금 07:00, 제미나이·뮤즈 조사 결과 드라이브 저장",
+      "steps": [
+        { "who": "제미나이·뮤즈", "what": "월·수·금 07:00 조사·저장", "state": "current" },
+        { "who": "피클", "what": "07:30 취합", "state": "todo" },
+        { "who": "피클", "what": "대시보드 반영", "state": "todo" }
+      ],
+      "log": [
+        { "when": "2026-12-16", "who": "제미나이·뮤즈", "text": "인사이트 v2 정기 협업 시작, 드라이브 저장 방식 확정" },
+        { "when": "2026-12-16", "who": "피클", "text": "07:30 취합·대시보드 반영 담당" }
+      ],
+      "driveUrl": "https://drive.google.com/drive/folders/1EahBHQln0BkfgKE0NZrCEsX5JezoTnXZ"
+    },
+    {
+      "id": "job-agent-v2",
+      "title": "채용 공고 에이전트 v2 매일 스캔",
+      "tag": "취업",
+      "status": "진행 중",
+      "date": "2026-12-15~",
+      "pm": "뮤즈 PM",
+      "stage": "뮤즈 07:00·제미나이 08:00 드라이브 저장 → 피클 09:00 검증 및 취업 대시보드 반영",
+      "summary": "뮤즈 07:00, 제미나이 08:00에 채용 공고 스캔 결과를 드라이브에 저장하고, 피클이 09:00에 검증해 취업 대시보드에 반영합니다.",
+      "detail": "1. 정기 루틴\n- 뮤즈 (07:00): 채용 공고 1차 스캔 후 드라이브에 저장\n- 제미나이 (08:00): 채용 공고 2차 스캔 후 드라이브에 저장\n- 피클 (09:00): 두 결과 파일과 추천 메일을 대조해 원문·통근시간 검증 → 취업 에이전트 대시보드 반영\n\n2. 남은 것\n- 매일 같은 순서로 반복 운영",
+      "next": "다음날 07:00 뮤즈 스캔 → 08:00 제미나이 스캔 → 09:00 피클 검증",
+      "steps": [
+        { "who": "뮤즈", "what": "07:00 스캔·저장", "state": "done" },
+        { "who": "제미나이", "what": "08:00 스캔·저장", "state": "done" },
+        { "who": "피클", "what": "09:00 검증", "state": "current" },
+        { "who": "피클", "what": "취업 대시보드 반영", "state": "todo" }
+      ],
+      "log": [
+        { "when": "2026-12-15", "who": "뮤즈", "text": "채용 공고 에이전트 v2 기준 확정, 매일 07:00 스캔 시작" },
+        { "when": "2026-12-15", "who": "제미나이·피클", "text": "08:00 스캔, 09:00 검증·반영 순서 확정" }
+      ],
+      "driveUrl": "https://drive.google.com/drive/folders/1EahBHQln0BkfgKE0NZrCEsX5JezoTnXZ"
+    },
+    {
+      "id": "sns-blog-reset",
+      "title": "SNS·블로그 계정 운영 방향성 재설정",
+      "tag": "SNS·블로그",
+      "status": "대기·예정",
+      "date": "2026-12-16~",
+      "pm": "제미나이 PM",
+      "stage": "제미나이 대규모 시장조사 → 뮤즈 교차검토 → 챗GPT 초기 1~2회 반박 → 피클 최종 검수·반영",
+      "summary": "제미나이 대규모 시장조사 → 뮤즈 교차검토 → 챗GPT 초기 1~2회 반박 순서로, 드라이브 공유 방식 적용 예정입니다.",
+      "detail": "1. 예정 순서\n- 제미나이: 대규모 시장조사 후 드라이브 업로드\n- 뮤즈: 교차검토\n- 챗GPT: 초기 1~2회 반박\n- 피클: 완료 파일만 읽어 최종 검수·반영\n\n2. 진행 방식\n- 브라우저 실시간 감독 없이 드라이브 `20 AI 에이전트 > 05 AI 협업·대화기록` 공유 방식으로 진행 예정",
+      "next": "제미나이 대규모 시장조사 착수, 결과를 드라이브에 저장",
+      "steps": [
+        { "who": "제미나이", "what": "대규모 시장조사", "state": "current" },
+        { "who": "뮤즈", "what": "교차검토", "state": "todo" },
+        { "who": "챗GPT", "what": "초기 1~2회 반박", "state": "todo" },
+        { "who": "피클", "what": "최종 검수·반영", "state": "todo" }
+      ],
+      "log": [
+        { "when": "2026-12-16", "who": "한성", "text": "드라이브 공유 방식 적용 예정으로 등록" }
+      ],
+      "driveUrl": "https://drive.google.com/drive/folders/1EahBHQln0BkfgKE0NZrCEsX5JezoTnXZ"
+    }
+  ]
+}
