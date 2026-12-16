@@ -1,273 +1,1918 @@
-<!doctype html>
-<html lang="ko" data-theme="light">
+<!DOCTYPE html>
+<html lang="ko">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AI 협업 현황 — 3안 비교</title>
-<meta name="description" content="피클·제미나이·뮤즈가 같은 요구사항으로 만든 AI 협업 현황 대시보드 3안을 비교하고 열어 보는 런처.">
-<meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#F4F6F8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#101214" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23334155' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6' cy='12' r='2.5'/%3E%3Ccircle cx='18' cy='6' r='2.5'/%3E%3Ccircle cx='18' cy='18' r='2.5'/%3E%3Cpath d='M8.3 10.9 15.7 7.1M8.3 13.1l7.4 3.8'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<style>
-  :root{
-    --bg:#F4F6F8; --surface:#FFFFFF; --surface-2:#F7F9FA; --surface-3:#EEF1F4;
-    --ink:#191F28; --ink-2:#454F5B; --ink-3:#6B7684; --line:#E7EAEE; --line-strong:#D9DEE4;
-    --solid:#334155; --solid-hover:#1E293B; --solid-ink:#FFFFFF;
-    --st-run-bg:#E7EDF5; --st-run-fg:#2F4A68; --st-wait-bg:#F0EDE4; --st-wait-fg:#6B5B36; --st-done-bg:#E5EDE8; --st-done-fg:#33594A;
-    --shadow-card:0 1px 2px rgba(17,24,39,.03);
-    color-scheme:light;
-  }
-  [data-theme="dark"]{
-    --bg:#101214; --surface:#17191C; --surface-2:#1E2126; --surface-3:#262A30;
-    --ink:#F2F4F6; --ink-2:#C2CAD2; --ink-3:#8E98A3; --line:#2A2F36; --line-strong:#3A4048;
-    --solid:#CBD5E1; --solid-hover:#E2E8F0; --solid-ink:#14171A;
-    --st-run-bg:#1E2A3A; --st-run-fg:#A7C0DE; --st-wait-bg:#2E2A1E; --st-wait-fg:#D8C69A; --st-done-bg:#1E2C26; --st-done-fg:#9DC7B0;
-    --shadow-card:none;
-    color-scheme:dark;
-  }
-  *{box-sizing:border-box}
-  html,body{margin:0;padding:0}
-  html{-webkit-text-size-adjust:100%}
-  body{background:var(--bg); color:var(--ink); font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif; font-size:16px; line-height:1.55; letter-spacing:-.01em; -webkit-font-smoothing:antialiased; word-break:keep-all; overflow-wrap:break-word; min-height:100vh}
-  button{font-family:inherit; font-size:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer}
-  a{color:inherit; text-decoration:none}
-  h1,h2,h3,h4,p,ul,ol,dl,dt,dd{margin:0; padding:0}
-  ul,ol{list-style:none}
-  svg{fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round}
-  :focus-visible{outline:3px solid var(--solid); outline-offset:2px; border-radius:8px}
-  .spacer{flex:1}
-  .mono{font-variant-numeric:tabular-nums}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>AI 협업 현황 — 뉴랑 워크스페이스</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --font: 'Pretendard', 'Pretendard Variable', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+      --bg: #F4F6F8;
+      --surface: #FFFFFF;
+      --surface-sub: #EEF1F5;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --border: #CBD5E1;
+      --border-light: #E2E8F0;
+      --accent: #334155;
+      --accent-hover: #1E293B;
+      --accent-text: #FFFFFF;
+      --strong-outline: #334155;
+      --track: #CBD5E1;
 
-  .topbar{position:sticky; top:0; z-index:30; background:color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter:saturate(180%) blur(14px); -webkit-backdrop-filter:saturate(180%) blur(14px); border-bottom:1px solid var(--line); padding-top:env(safe-area-inset-top)}
-  .topbar-inner{max-width:1180px; margin:0 auto; padding:10px 24px; display:flex; align-items:center; gap:10px}
-  .brand{display:flex; align-items:center; gap:11px; min-width:0}
-  .brand-mark{flex:none; width:36px; height:36px; border-radius:10px; background:var(--solid); color:var(--solid-ink); display:grid; place-items:center}
-  .brand-mark svg{width:20px; height:20px; stroke-width:2}
-  .brand h1{font-size:19px; font-weight:800; letter-spacing:-.03em; line-height:1.25; white-space:nowrap}
-  .brand-sub{font-size:12.5px; color:var(--ink-3); font-weight:400; margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-  .icon-btn{flex:none; width:42px; height:42px; border-radius:12px; display:grid; place-items:center; border:1px solid var(--line); background:var(--surface); color:var(--ink-2)}
-  .icon-btn:hover{background:var(--surface-2); border-color:var(--line-strong); color:var(--ink)}
-  .icon-btn svg{width:20px; height:20px}
-  .ico-sun{display:none}
-  [data-theme="dark"] .ico-sun{display:block}
-  [data-theme="dark"] .ico-moon{display:none}
+      --st-active-bg: #E0F2FE;
+      --st-active-fg: #0369A1;
+      --st-wait-bg: #FEF3C7;
+      --st-wait-fg: #B45309;
+      --st-done-bg: #E2E8F0;
+      --st-done-fg: #334155;
 
-  .wrap{max-width:1180px; margin:0 auto; padding:24px 24px 64px}
-  .hero{padding-bottom:18px; border-bottom:1px solid var(--line)}
-  .hero h2{font-size:26px; font-weight:800; letter-spacing:-.04em; line-height:1.25}
-  .hero p{margin-top:8px; font-size:15px; color:var(--ink-2); line-height:1.6; max-width:760px}
-  .hero .live{display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; margin-top:14px; font-size:13.5px; color:var(--ink-3)}
-  .hero .live b{font-weight:700; color:var(--ink-2)}
-  .pill{display:inline-flex; align-items:center; height:26px; padding:0 9px; border-radius:7px; font-size:12.5px; font-weight:700; white-space:nowrap}
-  .pill.run{background:var(--st-run-bg); color:var(--st-run-fg)}
-  .pill.wait{background:var(--st-wait-bg); color:var(--st-wait-fg)}
-  .pill.done{background:var(--st-done-bg); color:var(--st-done-fg)}
-  .drive-link{display:inline-flex; align-items:center; gap:6px; min-height:36px; padding:0 12px; border:1px solid var(--line); border-radius:9px; background:var(--surface); color:var(--ink-2); font-size:13px; font-weight:700}
-  .drive-link:hover{background:var(--surface-2); border-color:var(--line-strong); color:var(--ink)}
-  .drive-link svg{width:16px; height:16px}
+      --pm-pickle-bg: #DCFCE7;
+      --pm-pickle-fg: #15803D;
+      --pm-gemini-bg: #DBEAFE;
+      --pm-gemini-fg: #1D4ED8;
+      --pm-muse-bg: #F3E8FF;
+      --pm-muse-fg: #6D28D9;
+    }
 
-  .sec-head{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin:24px 0 12px}
-  .sec-head h3{font-size:18px; font-weight:800; letter-spacing:-.03em}
-  .sec-head .meta{font-size:12.5px; color:var(--ink-3); font-weight:400}
-  .sec-head .push{margin-left:auto; font-size:12.5px; color:var(--ink-3); font-weight:400}
+    html.dark {
+      --bg: #0F172A;
+      --surface: #1E293B;
+      --surface-sub: #0B1120;
+      --text-primary: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --border: #334155;
+      --border-light: #273449;
+      --accent: #475569;
+      --accent-hover: #64748B;
+      --accent-text: #F8FAFC;
+      --strong-outline: #94A3B8;
+      --track: #3A4757;
 
-  .plans{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px; align-items:stretch}
-  .plan{background:var(--surface); border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow-card); display:flex; flex-direction:column; padding:16px 18px 16px}
-  .plan-top{display:flex; align-items:center; gap:8px}
-  .maker{font-size:12.5px; font-weight:700; color:var(--ink-3); letter-spacing:.02em}
-  .plan-no{margin-left:auto; font-size:12.5px; font-weight:400; color:var(--ink-3)}
-  .plan h4{margin-top:8px; font-size:20px; font-weight:800; letter-spacing:-.035em; line-height:1.3}
-  .plan .dir{margin-top:6px; font-size:14.5px; font-weight:600; color:var(--ink-2); line-height:1.5}
-  .plan .desc{margin-top:8px; font-size:14px; color:var(--ink-3); line-height:1.6}
-  .plan ul{margin-top:12px; padding-top:10px; border-top:1px solid var(--line); display:flex; flex-direction:column; gap:6px}
-  .plan li{position:relative; padding-left:14px; font-size:13.5px; color:var(--ink-2); line-height:1.55}
-  .plan li::before{content:""; position:absolute; left:0; top:.62em; width:5px; height:5px; border-radius:50%; background:var(--line-strong)}
-  .plan .foot{margin-top:auto; padding-top:14px; display:flex; align-items:center; gap:8px}
-  .open-btn{display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:44px; padding:0 16px; border-radius:11px; background:var(--solid); color:var(--solid-ink); font-size:15px; font-weight:700}
-  .open-btn:hover{background:var(--solid-hover)}
-  .open-btn svg{width:17px; height:17px}
-  .newtab-link{font-size:13px; font-weight:600; color:var(--ink-3); text-decoration:underline; text-underline-offset:3px; text-decoration-color:var(--line-strong); white-space:nowrap}
-  .newtab-link:hover{color:var(--ink-2)}
+      --st-active-bg: #0C4A6E;
+      --st-active-fg: #7DD3FC;
+      --st-wait-bg: #78350F;
+      --st-wait-fg: #FDE68A;
+      --st-done-bg: #334155;
+      --st-done-fg: #CBD5E1;
 
-  .cmp{margin-top:8px; border-top:1px solid var(--line)}
-  .cmp-row{display:grid; grid-template-columns:150px 1fr 1fr 1fr; gap:14px; padding:11px 2px; border-bottom:1px solid var(--line); font-size:13.5px; line-height:1.55}
-  .cmp-row.head{font-size:12.5px; font-weight:700; color:var(--ink-3); letter-spacing:.02em}
-  .cmp-row .k{font-weight:700; color:var(--ink-2); font-size:12.5px}
-  .cmp-row .c{color:var(--ink-2)}
-  .foot-note{margin-top:20px; font-size:12.5px; color:var(--ink-3); line-height:1.7}
-  .foot-note a{text-decoration:underline; text-underline-offset:3px; text-decoration-color:var(--line-strong)}
+      --pm-pickle-bg: #14532D;
+      --pm-pickle-fg: #86EFAC;
+      --pm-gemini-bg: #1E3A8A;
+      --pm-gemini-fg: #93C5FD;
+      --pm-muse-bg: #4C1D95;
+      --pm-muse-fg: #D8B4FE;
+    }
 
-  @media (max-width: 900px){
-    .plans{grid-template-columns:1fr}
-    .cmp-row{grid-template-columns:96px 1fr 1fr 1fr; gap:8px; font-size:12.5px}
-  }
-  @media (max-width: 620px){
-    .topbar-inner{padding:8px 14px}
-    .brand h1{font-size:17px}
-    .brand-sub{font-size:11.5px}
-    .wrap{padding:16px 14px 52px}
-    .hero h2{font-size:22px}
-    .hero p{font-size:14.5px}
-    .plan{padding:15px 15px 15px}
-    .plan .foot{flex-direction:column; align-items:stretch}
-    .open-btn{min-height:48px; font-size:16px}
-    .newtab-link{align-self:flex-end; padding:4px 2px}
-    .cmp{overflow-x:auto}
-    .cmp-row{grid-template-columns:84px minmax(200px,1fr) minmax(200px,1fr) minmax(200px,1fr); min-width:680px}
-  }
-</style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      font-family: var(--font);
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.5;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      font-variant-numeric: tabular-nums;
+    }
+
+    button, input, select, textarea {
+      font-family: var(--font);
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 6px;
+      min-height: 44px;
+      padding: 0 14px;
+      font-weight: 600;
+      transition: background-color .15s, border-color .15s, color .15s;
+    }
+
+    button:hover { background: var(--surface-sub); }
+
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .container { max-width: 1280px; margin: 0 auto; padding: 24px 20px 72px; }
+
+    /* ── 헤더 ───────────────────────────── */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid var(--text-primary);
+    }
+
+    .header-title-area { max-width: 720px; }
+
+    .header-title-area h1 {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .header-meta {
+      margin-top: 4px;
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .header-meta .sep { color: var(--border); }
+
+    .meta-count::before { content: "·"; margin-right: 10px; color: var(--border); }
+
+    .header-rule {
+      margin-top: 8px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .header-rule code {
+      font-family: inherit;
+      font-size: 13.5px;
+      background: var(--surface-sub);
+      border: 1px solid var(--border-light);
+      border-radius: 4px;
+      padding: 1px 5px;
+    }
+
+    .header-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+    .lbl-short { display: none; }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+
+    /* ‘모두에게 전파’ — 진한 채우기 대신 흰 배경 + 살짝 진한 테두리 */
+    .btn-strong-outline {
+      background: var(--surface);
+      color: var(--text-primary);
+      border: 1px solid var(--strong-outline);
+      font-weight: 700;
+    }
+    .btn-strong-outline:hover { background: var(--surface-sub); border-color: var(--strong-outline); }
+
+    .drive-link-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-primary);
+      border-radius: 6px;
+      min-height: 44px;
+      padding: 0 14px;
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .drive-link-btn:hover { background: var(--surface-sub); }
+
+    /* ── 접힘 패널 (새 협업 요청 · 재개) ─── */
+    .panel { display: none; padding: 20px 0 22px; border-bottom: 1px solid var(--border); }
+    .panel.open { display: block; }
+
+    .section-heading {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .panel-note { font-size: 14px; color: var(--text-muted); margin-bottom: 14px; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group.span-2 { grid-column: span 2; }
+    .form-group.span-4 { grid-column: span 4; }
+
+    .form-group label { font-size: 14px; font-weight: 600; color: var(--text-secondary); }
+
+    .input-field {
+      min-height: 44px;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+      width: 100%;
+      font-weight: 400;
+    }
+
+    textarea.input-field { min-height: 74px; resize: vertical; line-height: 1.5; }
+
+    .dispatch-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .dispatch-label { font-size: 14px; font-weight: 700; color: var(--text-secondary); margin-right: 2px; }
+
+    /* 재개 패널 상속 정보 */
+    .inherit-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      padding: 12px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      margin-bottom: 14px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+    .inherit-box b { color: var(--text-primary); font-weight: 600; }
+    .inherit-box .inherit-item { display: inline-flex; gap: 6px; }
+    .inherit-box .inherit-item + .inherit-item::before { content: "·"; margin-right: 10px; color: var(--border); }
+    .inherit-box .inherit-item .k { color: var(--text-muted); font-weight: 400; }
+
+    /* ── 필터 컨트롤 ────────────────────── */
+    .controls-section {
+      padding: 12px 0 10px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 12px;
+    }
+
+    .pill-group { display: flex; flex-wrap: wrap; gap: 6px; flex: 1 1 420px; min-width: 0; }
+
+    .filter-btn {
+      min-height: 46px;
+      padding: 0 18px;
+      font-size: 15.5px;
+      font-weight: 600;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    .control-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+      flex-wrap: wrap;
+    }
+
+    .status-select-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 46px;
+      padding: 0 10px 0 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+    }
+
+    .status-select-wrap .k {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .status-select {
+      min-height: 34px;
+      border: none;
+      background: transparent;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 0 4px;
+      cursor: pointer;
+    }
+    .status-select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    .search-box { flex: 0 1 240px; min-width: 180px; }
+    .search-box input {
+      width: 100%;
+      min-height: 46px;
+      padding: 0 14px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+      font-weight: 400;
+    }
+
+    .btn-export { min-height: 46px; padding: 0 14px; font-size: 14.5px; }
+
+    /* ── 목록 ───────────────────────────── */
+    .list-header {
+      display: grid;
+      grid-template-columns: 132px 1fr 148px 132px;
+      gap: 16px;
+      padding: 12px 8px;
+      border-bottom: 1px solid var(--border);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .collab-list { list-style: none; }
+
+    .collab-row {
+      display: grid;
+      grid-template-columns: 132px 1fr 148px 132px;
+      gap: 16px;
+      align-items: start;
+      padding: 18px 8px;
+      border-bottom: 1px solid var(--border-light);
+      transition: background-color .12s;
+    }
+    .collab-row:hover { background-color: var(--surface); }
+
+    .col-meta { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+    .st-active { background: var(--st-active-bg); color: var(--st-active-fg); }
+    .st-wait   { background: var(--st-wait-bg);   color: var(--st-wait-fg); }
+    .st-done   { background: var(--st-done-bg);   color: var(--st-done-fg); }
+
+    .tag-label { font-size: 13px; font-weight: 600; color: var(--text-muted); }
+
+    .chain-badge {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 6px;
+      background: var(--surface);
+      white-space: nowrap;
+    }
+
+    .version-chip {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      background: var(--surface-sub);
+      border-radius: 4px;
+      padding: 2px 6px;
+      vertical-align: 2px;
+      margin-left: 6px;
+      white-space: nowrap;
+    }
+
+    .col-main { display: flex; flex-direction: column; gap: 8px; cursor: pointer; min-width: 0; }
+
+    .item-title {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+    .col-main:hover .item-title { text-decoration: underline; text-underline-offset: 3px; }
+
+    .item-stage { font-size: 14.5px; font-weight: 600; color: var(--text-secondary); line-height: 1.45; }
+
+    /* 가로 릴레이 진행바 */
+    .relay {
+      display: flex;
+      list-style: none;
+      margin: 2px 0 0;
+      padding: 0;
+      max-width: 620px;
+    }
+    .relay li { flex: 1 1 0; min-width: 0; position: relative; padding: 20px 8px 0 0; }
+    .relay li::before {
+      content: "";
+      position: absolute;
+      top: 7px; left: 16px; right: -2px;
+      height: 2px;
+      background: var(--track);
+    }
+    .relay li:last-child::before { display: none; }
+    .relay li.done::before { background: var(--accent); }
+    html.dark .relay li.done::before { background: #94A3B8; }
+
+    .relay .dot {
+      position: absolute;
+      top: 0; left: 0;
+      width: 16px; height: 16px;
+      border-radius: 50%;
+      border: 2px solid var(--track);
+      background: var(--surface);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 10px; font-weight: 800; color: #fff;
+    }
+    .relay li.done .dot { background: var(--accent); border-color: var(--accent); }
+    html.dark .relay li.done .dot { background: #94A3B8; border-color: #94A3B8; color: #0F172A; }
+    .relay li.current .dot {
+      width: 20px; height: 20px; top: -2px;
+      background: var(--text-primary);
+      border-color: var(--text-primary);
+      box-shadow: 0 0 0 4px var(--surface);
+    }
+    .relay .who {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: .01em;
+    }
+    .relay .what {
+      display: block;
+      margin-top: 1px;
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--text-muted);
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+    .relay li.done .what { color: var(--text-secondary); }
+    .relay li.current .who { color: var(--text-primary); }
+    .relay li.current .what { color: var(--text-primary); font-weight: 600; }
+
+    .row-quick-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+
+    .btn-sm { min-height: 42px; padding: 0 12px; font-size: 14px; font-weight: 600; }
+
+    .btn-reopen {
+      min-height: 42px;
+      padding: 0 12px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+      border: 1px solid var(--strong-outline);
+      background: var(--surface);
+    }
+    .btn-reopen:hover { background: var(--surface-sub); }
+
+    .col-pm { display: flex; flex-direction: column; gap: 6px; }
+
+    .pm-badge {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .pm-pickle { background: var(--pm-pickle-bg); color: var(--pm-pickle-fg); }
+    .pm-gemini { background: var(--pm-gemini-bg); color: var(--pm-gemini-fg); }
+    .pm-muse   { background: var(--pm-muse-bg);   color: var(--pm-muse-fg); }
+
+    .pm-select {
+      min-height: 42px;
+      padding: 0 8px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .col-date {
+      text-align: right;
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--text-muted);
+      padding-top: 2px;
+      white-space: nowrap;
+    }
+
+    .empty-state {
+      padding: 48px 16px;
+      text-align: center;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    /* ── 상세 드로어 ────────────────────── */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, .5);
+      z-index: 90;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s ease;
+    }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .drawer {
+      position: fixed;
+      top: 0; right: 0;
+      width: 560px;
+      max-width: 100vw;
+      height: 100dvh;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform .24s cubic-bezier(.22,1,.36,1);
+      will-change: transform;
+    }
+    .drawer.open { transform: translateX(0); }
+
+    .drawer-grab-wrap {
+      display: none;
+      padding: 10px 0 2px;
+      justify-content: center;
+      touch-action: none;
+    }
+    .drawer-grab { width: 44px; height: 5px; border-radius: 99px; background: var(--border); }
+
+    .drawer-header {
+      padding: 20px 24px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .drawer-head-main { min-width: 0; }
+
+    .drawer-head-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .drawer-header h2 {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+    }
+
+    .drawer-stage { margin-top: 6px; font-size: 14.5px; font-weight: 600; color: var(--text-secondary); line-height: 1.45; }
+
+    .drawer-body {
+      padding: 20px 24px 32px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      overscroll-behavior: contain;
+    }
+
+    .detail-block { padding-bottom: 16px; border-bottom: 1px solid var(--border-light); }
+    .detail-block:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .detail-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      letter-spacing: .01em;
+    }
+
+    .detail-value {
+      font-size: 15.5px;
+      font-weight: 400;
+      color: var(--text-primary);
+      white-space: pre-line;
+      line-height: 1.65;
+    }
+
+    .detail-date { font-size: 14px; font-weight: 400; color: var(--text-muted); }
+
+    .drawer-controls-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; }
+
+    .round-item {
+      padding: 10px 12px;
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      background: var(--bg);
+      margin-bottom: 8px;
+    }
+    .round-item .rt { font-size: 14.5px; font-weight: 700; }
+    .round-item .rs { margin-top: 3px; font-size: 13.5px; font-weight: 400; color: var(--text-secondary); }
+    .round-item button { margin-top: 8px; min-height: 40px; font-size: 13.5px; }
+
+    .artifact-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .artifact-list li { font-size: 14px; font-weight: 400; color: var(--text-secondary); overflow-wrap: anywhere; }
+
+    .prompt-preview {
+      margin-top: 10px;
+      padding: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      font-size: 13.5px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      white-space: pre-wrap;
+      line-height: 1.55;
+      max-height: 240px;
+      overflow-y: auto;
+    }
+
+    /* ── 토스트 ─────────────────────────── */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--text-primary);
+      color: var(--surface);
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .18s, transform .18s;
+      max-width: 92vw;
+      text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .page-foot {
+      margin-top: 28px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-light);
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      align-items: center;
+    }
+    .page-foot a { color: var(--text-secondary); text-decoration: none; border-bottom: 1px solid var(--border); }
+    .page-foot a:hover { color: var(--text-primary); }
+
+    /* ── 모바일 390px ───────────────────── */
+    @media (max-width: 768px) {
+      .container { padding: 14px 14px 64px; }
+
+      .header-title-area h1 { font-size: 21px; }
+      .header-rule { font-size: 13px; }
+
+      .meta-count { width: 100%; }
+      .meta-count::before { content: none; }
+
+      .header-actions { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; width: 100%; }
+      .header-actions > * { min-height: 48px; padding: 0 6px; font-size: 14.5px; white-space: nowrap; }
+      .lbl-full { display: none; }
+      .lbl-short { display: inline; }
+
+      .form-grid { grid-template-columns: 1fr; }
+      .form-group.span-2, .form-group.span-4 { grid-column: span 1; }
+
+      .controls-section { gap: 10px; }
+      .pill-group { flex: 1 1 100%; flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
+      .pill-group::-webkit-scrollbar { display: none; }
+      .filter-btn { flex: 0 0 auto; }
+      .control-right { width: 100%; margin-left: 0; gap: 8px; }
+      .status-select-wrap { flex: 1 1 auto; justify-content: space-between; }
+      .search-box { flex: 1 1 100%; min-width: 0; order: 3; }
+      .btn-export { flex: 0 0 auto; }
+
+      .list-header { display: none; }
+
+      .collab-row {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 16px 2px 18px;
+      }
+
+      .col-meta { flex-direction: row; align-items: center; justify-content: flex-start; gap: 8px; width: 100%; flex-wrap: wrap; }
+      .col-meta .tag-label { margin-left: auto; }
+
+      .item-title { font-size: 17.5px; }
+      .item-stage { font-size: 14px; }
+
+      .relay { max-width: none; }
+      .relay li { padding-top: 18px; padding-right: 5px; }
+      .relay .who { font-size: 11.5px; }
+      .relay .what { font-size: 11.5px; }
+
+      .row-quick-actions { gap: 6px; }
+      .row-quick-actions .btn-sm, .row-quick-actions .btn-reopen { min-height: 44px; padding: 0 11px; font-size: 13.5px; }
+
+      .col-pm { flex-direction: row; align-items: center; justify-content: space-between; }
+      .pm-select { width: 148px; }
+
+      .col-date { text-align: left; }
+
+      .drawer {
+        top: auto; bottom: 0; left: 0; right: 0;
+        width: 100%;
+        height: 88dvh;
+        border-left: none;
+        border-top: 1px solid var(--border);
+        border-radius: 16px 16px 0 0;
+        transform: translateY(100%);
+      }
+      .drawer.open { transform: translateY(0); }
+      .drawer-grab-wrap { display: flex; }
+
+      .drawer-header { padding: 12px 18px 14px; }
+      .drawer-body { padding: 16px 18px 28px; }
+      .drawer-controls-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .drawer, .drawer-backdrop, .toast { transition: none; }
+    }
+  </style>
 </head>
 <body>
+  <div class="container">
+    <header class="header">
+      <div class="header-title-area">
+        <h1>AI 협업 현황</h1>
+        <p class="header-meta">
+          <span id="updatedAtText">기준일 —</span>
+          <span id="countText" class="meta-count">—</span>
+        </p>
+        <p class="header-rule">
+          운영 원칙: 무거운 조사·초안·반박은 <strong>제미나이·뮤즈</strong>가 <code>05 AI 협업·대화기록</code> 드라이브에 업로드하고, <strong>피클</strong>은 완료 파일만 읽어 최종 검수·배포합니다. 중간 파일은 드라이브에 <strong>6개월(180일)</strong> 보관한 뒤 정리합니다.
+        </p>
+      </div>
+      <div class="header-actions">
+        <a id="globalDriveLink" href="https://drive.google.com/drive/my-drive" target="_blank" rel="noopener noreferrer" class="drive-link-btn"><span class="lbl-full">드라이브 폴더 열기</span><span class="lbl-short">드라이브</span></a>
+        <button type="button" id="toggleNewFormBtn" class="btn-primary"><span class="lbl-full">+ 새 협업 요청</span><span class="lbl-short">+ 새 협업</span></button>
+        <button type="button" id="themeToggleBtn" aria-label="테마 전환">다크 모드</button>
+      </div>
+    </header>
 
-<header class="topbar">
-  <div class="topbar-inner">
-    <div class="brand">
-      <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.3 10.9 15.7 7.1M8.3 13.1l7.4 3.8"/></svg>
-      </span>
-      <div class="brand-text">
-        <h1>AI 협업 현황 <span style="font-weight:600; color:var(--ink-3)">3안 비교</span></h1>
-        <div class="brand-sub">피클 · 제미나이 · 뮤즈가 같은 요구사항으로 각자 만든 시안</div>
+    <!-- 새 협업 요청 -->
+    <section id="newRequestPanel" class="panel" aria-label="새 협업 요청 등록">
+      <div class="section-heading">
+        <span>새 협업 등록 및 즉시 전파</span>
+        <button type="button" id="closeNewFormBtn" class="btn-sm">닫기</button>
+      </div>
+      <p class="panel-note">부제에는 지금 어느 단계인지 한 줄로, 목적·배경과 진행 내역은 드로어에서 보이는 하부 내용으로 따로 적습니다.</p>
+      <div class="form-grid">
+        <div class="form-group span-2">
+          <label for="newTitle">협업 제목</label>
+          <input type="text" id="newTitle" class="input-field" placeholder="예: 뉴랑마켓 봄 시즌 신상품 상세페이지 카피·기획" />
+        </div>
+        <div class="form-group">
+          <label for="newTag">프로젝트</label>
+          <select id="newTag" class="input-field">
+            <option value="뉴랑마켓">뉴랑마켓</option>
+            <option value="글반장">글반장</option>
+            <option value="뉴랑 디자인">뉴랑 디자인</option>
+            <option value="취업">취업</option>
+            <option value="SNS·블로그">SNS·블로그</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="newPm">PM(대장)</label>
+          <select id="newPm" class="input-field">
+            <option value="제미나이 PM">제미나이 PM</option>
+            <option value="뮤즈 PM">뮤즈 PM</option>
+            <option value="피클 PM">피클 PM</option>
+          </select>
+        </div>
+        <div class="form-group span-4">
+          <label for="newStage">부제 — 현재 진행 단계 요약 (한 줄)</label>
+          <input type="text" id="newStage" class="input-field" placeholder="예: 제미나이 조사 → 뮤즈 교차검토 → 피클 최종 검수·반영" />
+        </div>
+        <div class="form-group span-2">
+          <label for="newPurpose">목적·배경 (드로어 하부)</label>
+          <textarea id="newPurpose" class="input-field" placeholder="왜 이 협업을 하는지 두 줄 이내로."></textarea>
+        </div>
+        <div class="form-group span-2">
+          <label for="newDetail">구체적 진행 내역 (드로어 하부)</label>
+          <textarea id="newDetail" class="input-field" placeholder="누가 무엇을 했고 무엇이 남았는지, 드라이브 저장 파일명 규칙까지."></textarea>
+        </div>
+        <div class="form-group">
+          <label for="newStatus">초기 상태</label>
+          <select id="newStatus" class="input-field">
+            <option value="진행 중">진행 중</option>
+            <option value="대기·예정">대기·예정</option>
+            <option value="완료">완료</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="newDate">기준일</label>
+          <input type="text" id="newDate" class="input-field" placeholder="2026-12-16 19:18" />
+        </div>
+      </div>
+      <div class="dispatch-bar">
+        <span class="dispatch-label">등록 전 프롬프트 즉시 복사:</span>
+        <button type="button" class="btn-sm" data-new-dispatch="피클">피클에게</button>
+        <button type="button" class="btn-sm" data-new-dispatch="제미나이">제미나이에게</button>
+        <button type="button" class="btn-sm" data-new-dispatch="뮤즈">뮤즈에게</button>
+        <button type="button" class="btn-sm" data-new-dispatch="챗GPT">챗GPT에게</button>
+        <button type="button" class="btn-sm btn-strong-outline" data-new-dispatch="모두">모두에게 전파</button>
+        <div style="flex:1"></div>
+        <button type="button" id="saveNewCollabBtn" class="btn-primary">목록에 추가</button>
+      </div>
+    </section>
+
+    <!-- 완료 건 다시 이어가기 -->
+    <section id="reopenPanel" class="panel" aria-label="완료 건 다시 이어가기">
+      <div class="section-heading">
+        <span id="reopenHeading">완료 건 다시 이어가기</span>
+        <button type="button" id="closeReopenBtn" class="btn-sm">닫기</button>
+      </div>
+      <p class="panel-note">원래 완료 기록은 그대로 두고, 그 기록을 부모로 두는 새 차수를 만들어 <code>진행 중</code>으로 엽니다.</p>
+      <div class="inherit-box" id="reopenInherit"></div>
+      <div class="form-grid">
+        <div class="form-group span-4">
+          <label for="reopenReason">개선 목표 — 이번에 무엇을 더 하려는지</label>
+          <textarea id="reopenReason" class="input-field" placeholder="예: 카드 뒷면 이미지를 22장 전부 교체하고, 3장 뽑기 결과 화면을 한 화면에 담기"></textarea>
+        </div>
+        <div class="form-group span-2">
+          <label for="reopenKeep">유지할 것</label>
+          <textarea id="reopenKeep" class="input-field" placeholder="예: 2탭 구성, 딥그린·금색 톤"></textarea>
+        </div>
+        <div class="form-group span-2">
+          <label for="reopenChange">바꿀 것</label>
+          <textarea id="reopenChange" class="input-field" placeholder="예: 카드 뒷면 이미지, 결과 화면 레이아웃"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="reopenFirstAi">첫 담당 AI</label>
+          <select id="reopenFirstAi" class="input-field">
+            <option value="제미나이">제미나이</option>
+            <option value="뮤즈">뮤즈</option>
+            <option value="챗GPT">챗GPT</option>
+            <option value="피클">피클</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="reopenPm">PM(대장)</label>
+          <select id="reopenPm" class="input-field">
+            <option value="제미나이 PM">제미나이 PM</option>
+            <option value="뮤즈 PM">뮤즈 PM</option>
+            <option value="피클 PM">피클 PM</option>
+          </select>
+        </div>
+      </div>
+      <div class="dispatch-bar">
+        <span class="dispatch-label">시작하면 이전 차수 요약·드라이브 경로가 자동으로 넘어갑니다.</span>
+        <div style="flex:1"></div>
+        <button type="button" id="cancelReopenBtn" class="btn-sm">취소</button>
+        <button type="button" id="startReopenBtn" class="btn-primary">v2 시작 (진행 중)</button>
+      </div>
+    </section>
+
+    <!-- 필터 -->
+    <section class="controls-section" aria-label="필터 및 검색">
+      <div class="pill-group" id="tagFilterGroup" role="group" aria-label="프로젝트 필터">
+        <button type="button" class="filter-btn active" data-tag="전체">전체 프로젝트</button>
+        <button type="button" class="filter-btn" data-tag="글반장">글반장</button>
+        <button type="button" class="filter-btn" data-tag="뉴랑마켓">뉴랑마켓</button>
+        <button type="button" class="filter-btn" data-tag="뉴랑 디자인">뉴랑 디자인</button>
+        <button type="button" class="filter-btn" data-tag="취업">취업</button>
+        <button type="button" class="filter-btn" data-tag="SNS·블로그">SNS·블로그</button>
+      </div>
+      <div class="control-right">
+        <label class="status-select-wrap" for="statusFilterSelect">
+          <span class="k">상태</span>
+          <select id="statusFilterSelect" class="status-select" aria-label="상태 분류">
+            <option value="전체">전체</option>
+            <option value="진행 중">진행 중</option>
+            <option value="대기·예정">대기·예정</option>
+            <option value="완료">완료</option>
+          </select>
+        </label>
+        <div class="search-box">
+          <input type="search" id="searchInput" placeholder="제목·단계·내용 검색" aria-label="협업 내역 검색" />
+        </div>
+        <button type="button" id="exportJsonBtn" class="btn-export" title="수정된 데이터를 collabs.json 형식으로 복사">JSON 내보내기</button>
+      </div>
+    </section>
+
+    <div class="list-header" aria-hidden="true">
+      <div>상태 / 분류</div>
+      <div>협업 건 · 부제 · 진행 단계</div>
+      <div>담당 PM</div>
+      <div style="text-align:right;">기준일</div>
+    </div>
+
+    <ul id="collabList" class="collab-list"></ul>
+
+    <div class="page-foot">
+      <span>이전 3안 비교 화면(참고):</span>
+      <a href="gemini.html">제미나이 안</a>
+      <a href="muse.html">뮤즈 안</a>
+      <a href="pickle.html">피클 안</a>
+    </div>
+  </div>
+
+  <!-- 상세 드로어 -->
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+  <aside id="detailDrawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="drawer-grab-wrap" id="drawerGrabWrap" aria-hidden="true">
+      <div class="drawer-grab"></div>
+    </div>
+    <div class="drawer-header">
+      <div class="drawer-head-main">
+        <div class="drawer-head-meta">
+          <span id="drawerStatusBadge" class="badge"></span>
+          <span id="drawerTag" class="tag-label"></span>
+          <span id="drawerVersion" class="version-chip" style="margin-left:0; display:none;"></span>
+          <span id="drawerDate" class="detail-date"></span>
+        </div>
+        <h2 id="drawerTitle"></h2>
+        <div id="drawerStage" class="drawer-stage"></div>
+      </div>
+      <button type="button" id="closeDrawerBtn" class="btn-sm">닫기</button>
+    </div>
+
+    <div class="drawer-body" id="drawerBody">
+      <div class="detail-block" id="drawerRelayBlock">
+        <div class="detail-label">진행 단계</div>
+        <div id="drawerRelay"></div>
+      </div>
+
+      <div class="detail-block">
+        <div class="detail-label">프로젝트 목적·배경</div>
+        <div id="drawerPurpose" class="detail-value"></div>
+      </div>
+
+      <div class="detail-block">
+        <div class="detail-label">구체적 진행 내역</div>
+        <div id="drawerDetail" class="detail-value"></div>
+      </div>
+
+      <div class="detail-block" id="drawerRoundBlock" style="display:none;">
+        <div class="detail-label" id="drawerRoundLabel">이전 차수</div>
+        <div id="drawerRoundBody"></div>
+      </div>
+
+      <div class="detail-block" id="drawerReopenInfo" style="display:none;">
+        <div class="detail-label">이번 차수 개선 조건</div>
+        <div id="drawerReopenBody" class="detail-value"></div>
+      </div>
+
+      <div class="detail-block">
+        <div class="detail-label">다음 할 일</div>
+        <div id="drawerNext" class="detail-value"></div>
+      </div>
+
+      <div class="detail-block">
+        <div class="detail-label">원본 문서 저장소</div>
+        <div style="margin-top:6px;">
+          <a id="drawerDriveLink" href="#" target="_blank" rel="noopener noreferrer" class="drive-link-btn">구글 드라이브 (20 AI 에이전트 &gt; 05 AI 협업·대화기록)</a>
+        </div>
+      </div>
+
+      <div class="detail-block">
+        <div class="detail-label">상태·PM 변경 및 이어가기</div>
+        <div class="drawer-controls-grid">
+          <div>
+            <label for="drawerPmSelect" class="detail-label" style="display:block;">PM</label>
+            <select id="drawerPmSelect" class="input-field">
+              <option value="제미나이 PM">제미나이 PM</option>
+              <option value="뮤즈 PM">뮤즈 PM</option>
+              <option value="피클 PM">피클 PM</option>
+            </select>
+          </div>
+          <div>
+            <label for="drawerStatusSelect" class="detail-label" style="display:block;">진행 상태</label>
+            <select id="drawerStatusSelect" class="input-field">
+              <option value="진행 중">진행 중</option>
+              <option value="대기·예정">대기·예정</option>
+              <option value="완료">완료</option>
+            </select>
+          </div>
+        </div>
+        <div style="margin-top:10px;">
+          <button type="button" id="drawerReopenBtn" class="btn-reopen" style="display:none;">이 건을 v2로 재개</button>
+        </div>
+      </div>
+
+      <div class="detail-block">
+        <div class="detail-label">AI 전파 (피클 사용량 절약 원칙 자동 반영)</div>
+        <div class="dispatch-bar" style="border-top:none; padding-top:2px; margin-top:0;">
+          <button type="button" class="btn-sm" data-drawer-dispatch="피클">피클에게</button>
+          <button type="button" class="btn-sm" data-drawer-dispatch="제미나이">제미나이에게</button>
+          <button type="button" class="btn-sm" data-drawer-dispatch="뮤즈">뮤즈에게</button>
+          <button type="button" class="btn-sm" data-drawer-dispatch="챗GPT">챗GPT에게</button>
+          <button type="button" class="btn-sm btn-strong-outline" data-drawer-dispatch="모두">모두에게 전파</button>
+        </div>
+        <div id="promptPreviewBox" class="prompt-preview">버튼을 누르면 맞춤형 프롬프트가 클립보드에 복사되고 여기에 표시됩니다.</div>
       </div>
     </div>
-    <div class="spacer"></div>
-    <button class="icon-btn" id="themeBtn" type="button" aria-label="다크 모드로 전환" title="라이트 / 다크">
-      <svg viewBox="0 0 24 24" class="ico-moon"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
-      <svg viewBox="0 0 24 24" class="ico-sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
-    </button>
-  </div>
-</header>
+  </aside>
 
-<main class="wrap">
-  <section class="hero">
-    <h2>같은 요구사항, 세 가지 화면</h2>
-    <p>세 안 모두 같은 데이터(<code>data/collabs.json</code>)를 읽습니다. 상태 필터·프로젝트 태그·검색, 상세 드로어(모바일 아래·PC 오른쪽, 스와이프·ESC 닫기), PM 지정과 대상별 전파 버튼(피클·제미나이·뮤즈·챗GPT·모두에게)을 각자의 방식으로 풀었습니다.</p>
-    <p>운영 원칙 — 무거운 조사·초안·반박은 <b>제미나이·뮤즈</b>가 <code>20 AI 에이전트 &gt; 05 AI 협업·대화기록</code> 드라이브 폴더에 업로드하고, <b>피클</b>은 완료된 파일만 읽어 최종 검수·배포를 맡습니다. 민감한 본문은 드라이브에 두고, 화면에는 상태·요약·링크만 둡니다.</p>
-    <div class="live" id="live">
-      <span class="pill run" id="lvRun">진행 중 -</span>
-      <span class="pill wait" id="lvWait">대기·예정 -</span>
-      <span class="pill done" id="lvDone">완료 -</span>
-      <span id="lvTotal">전체 -건</span>
-      <span id="lvUpdated"></span>
-      <span class="spacer"></span>
-      <a class="drive-link" href="https://drive.google.com/drive/folders/1EahBHQln0BkfgKE0NZrCEsX5JezoTnXZ" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 18.5h11a3.5 3.5 0 0 0 .3-7 5 5 0 0 0-9.7-1.2A3.5 3.5 0 0 0 6.5 18.5Z"/></svg>
-        05 AI 협업·대화기록 폴더
-      </a>
-    </div>
-  </section>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <div class="sec-head">
-    <h3>3안</h3>
-    <span class="meta">열어 보고 쓰기 편한 안을 고르면 됩니다</span>
-  </div>
+  <script>
+    const DEFAULT_DRIVE_URL = "https://drive.google.com/drive/folders/1EahBHQln0BkfgKE0NZrCEsX5JezoTnXZ";
+    const STORAGE_KEY = "newrang_ai_collabs_v3";
+    const THEME_KEY = "newrang_theme_v1";
 
-  <section class="plans" aria-label="3안 목록">
-    <article class="plan">
-      <div class="plan-top"><span class="maker">제미나이 안</span><span class="plan-no">01</span></div>
-      <h4>협업 관제 리스트</h4>
-      <p class="dir">1px 구분선과 3단계 파이프라인을 전면에 둔, 고밀도·고대비 실무 관제형 리스트.</p>
-      <p class="desc">행마다 상태·태그·제목·진행 단계·PM·기준일이 한 줄로 정렬되고, 행 안에서 바로 PM 변경과 전파가 됩니다.</p>
-      <ul>
-        <li>행 왼쪽에 상태·태그, 가운데에 제목·단계·요약, 오른쪽에 PM·날짜를 둔 표형 레이아웃</li>
-        <li>대상 AI별 역할 규칙(피클 절약 원칙)이 자동 내장된 프롬프트 생성기</li>
-        <li>새 협업 등록 패널에서 등록 전 바로 전파, JSON 내보내기</li>
-      </ul>
-      <div class="foot">
-        <a class="open-btn" href="gemini.html">제미나이 안 열기
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13"/><path d="m12.5 6 6 6-6 6"/></svg></a>
-        <a class="newtab-link" href="gemini.html" target="_blank" rel="noopener">새 탭</a>
-      </div>
-    </article>
+    const FALLBACK = {
+      driveFolderUrl: DEFAULT_DRIVE_URL,
+      updatedAt: "2026-12-16 19:18",
+      items: [
+        {
+          id: "tarot-ui-20261216", version: 1, rootId: "tarot-ui-20261216", parentId: null, supersededById: null,
+          title: "글반장 타로 2탭·이미지 UI/UX 협의", tag: "글반장", status: "완료",
+          date: "2026-12-16", updatedAt: "2026-12-16 19:18", pm: "피클 PM",
+          stage: "제미나이·뮤즈 UI/UX 협의 → 피클 반영·배포 완료",
+          purpose: "운세 페이지 타로를 ‘1장 뽑기’와 ‘여러 장 뽑기’ 2탭으로 나누고, 카드 이미지와 뒷면 디자인 방향을 정하기 위한 협업입니다.",
+          detail: "1. 진행 내역\n- 제미나이·뮤즈: 2탭 구성과 카드 이미지·뒷면 UI/UX 협의\n- 피클: 협의 결과만 받아 반영·배포\n\n2. 남은 것\n- 없음",
+          next: "후속 없음 — 완료",
+          steps: [{ who: "제미나이·뮤즈", what: "UI/UX 협의", state: "done" }, { who: "피클", what: "반영", state: "done" }, { who: "피클", what: "배포 완료", state: "done" }],
+          log: [{ when: "2026-12-16", who: "피클", text: "협의 결과 반영 후 배포 완료" }],
+          artifacts: [], reopen: null, previousSummary: "",
+          driveUrl: DEFAULT_DRIVE_URL
+        }
+      ]
+    };
 
-    <article class="plan">
-      <div class="plan-top"><span class="maker">뮤즈 안</span><span class="plan-no">02</span></div>
-      <h4>협업 릴레이 보드</h4>
-      <p class="dir">지금 바통이 누구 손에 있는지 한 줄로 읽는 릴레이 트랙 중심 보드.</p>
-      <p class="desc">단계를 가로 릴레이로 펼쳐 완료 단계는 체크, 현재 바통만 진하게 표시하고 다음 할 일을 바로 아래에 둡니다.</p>
-      <ul>
-        <li>가로 릴레이 트랙 + “다음 할 일” 한 줄</li>
-        <li>카드·상세·새 요청 어디서든 PM을 바꾸는 세그먼트 버튼(선택값 유지)</li>
-        <li>피클 절약 게이트 — 피클에게는 완료 파일 검수만 요청하는 문구</li>
-      </ul>
-      <div class="foot">
-        <a class="open-btn" href="muse.html">뮤즈 안 열기
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13"/><path d="m12.5 6 6 6-6 6"/></svg></a>
-        <a class="newtab-link" href="muse.html" target="_blank" rel="noopener">새 탭</a>
-      </div>
-    </article>
+    const state = {
+      driveFolderUrl: DEFAULT_DRIVE_URL,
+      updatedAt: "",
+      items: [],
+      tagFilter: "전체",
+      statusFilter: "전체",
+      query: "",
+      activeId: null,
+      reopenFromId: null
+    };
 
-    <article class="plan">
-      <div class="plan-top"><span class="maker">피클 안</span><span class="plan-no">03</span></div>
-      <h4>카드 보드 — 3열 그리드</h4>
-      <p class="dir">PC 3열·모바일 1열 카드 그리드로 전체 협업을 한눈에 보고, PM·전파는 카드에서 바로.</p>
-      <p class="desc">카드마다 상태·태그·제목·컴팩트 스텝 트랙·다음 할 일·PM 배지·5개 전파 버튼이 들어가고, 상세는 드로어에서 엽니다.</p>
-      <ul>
-        <li>PC 3열 카드 그리드 · 카드 안 구분선 중심, 좌측 띠·2중 박스 없음</li>
-        <li>카드에서 바로 PM 배지·변경과 피클·제미나이·뮤즈·챗GPT·모두에게 전파</li>
-        <li>드로어에 지금 바통·진행 단계·기록·프롬프트 미리보기</li>
-      </ul>
-      <div class="foot">
-        <a class="open-btn" href="pickle.html">피클 안 열기
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13"/><path d="m12.5 6 6 6-6 6"/></svg></a>
-        <a class="newtab-link" href="pickle.html" target="_blank" rel="noopener">새 탭</a>
-      </div>
-    </article>
-  </section>
+    const el = {
+      list: document.getElementById("collabList"),
+      search: document.getElementById("searchInput"),
+      statusSelect: document.getElementById("statusFilterSelect"),
+      driveLink: document.getElementById("globalDriveLink"),
+      drawer: document.getElementById("detailDrawer"),
+      backdrop: document.getElementById("drawerBackdrop"),
+      drawerBody: document.getElementById("drawerBody"),
+      toast: document.getElementById("toast"),
+      updatedAt: document.getElementById("updatedAtText"),
+      count: document.getElementById("countText"),
+      newPanel: document.getElementById("newRequestPanel"),
+      reopenPanel: document.getElementById("reopenPanel")
+    };
 
-  <div class="sec-head">
-    <h3>한눈에 비교</h3>
-    <span class="meta">모두 라이트 기본 + 다크 토글 · Pretendard · #F4F6F8 / #334155</span>
-  </div>
-  <section class="cmp" aria-label="3안 비교표">
-    <div class="cmp-row head"><span>구분</span><span>제미나이 안</span><span>뮤즈 안</span><span>피클 안</span></div>
-    <div class="cmp-row"><span class="k">화면 형태</span><span class="c">표형 리스트(가로 1열)</span><span class="c">릴레이 카드(세로 1열)</span><span class="c">카드 그리드(PC 3열 · 모바일 1열)</span></div>
-    <div class="cmp-row"><span class="k">진행 단계</span><span class="c">단계 문자열을 한 줄로 표시</span><span class="c">가로 릴레이 트랙, 현재 바통 강조</span><span class="c">컴팩트 스텝 트랙 + 다음 할 일</span></div>
-    <div class="cmp-row"><span class="k">PM·전파</span><span class="c">행 하단 빠른 버튼 + PM 배지·셀렉트</span><span class="c">PM 세그먼트 + 버튼, 드로어에서도 변경</span><span class="c">카드 하단 PM 배지·셀렉트 + 5개 전파 버튼</span></div>
-    <div class="cmp-row"><span class="k">새 협업 요청</span><span class="c">상단 펼침 패널, 등록 전 전파·목록 추가</span><span class="c">하단 고정 섹션, 첫 단계를 단계별로 쪼개 등록</span><span class="c">상단 펼침 패널, 등록 전 전파·목록 추가</span></div>
-    <div class="cmp-row"><span class="k">드로어</span><span class="c">PC 우측 · 모바일 하단(핸들 스와이프)</span><span class="c">PC 우측 · 모바일 하단(헤더 스와이프)</span><span class="c">PC 우측 · 모바일 하단(헤더·핸들 스와이프)</span></div>
-  </section>
+    const STATUS_LIST = ["진행 중", "대기·예정", "완료"];
 
-  <p class="foot-note">
-    공통 데이터 <code>data/collabs.json</code> — 항목을 추가하면 3안 모두에 반영됩니다. 민감한 본문·대화 원문은 <a href="https://drive.google.com/drive/folders/1EahBHQln0BkfgKE0NZrCEsX5JezoTnXZ" target="_blank" rel="noopener">20 AI 에이전트 &gt; 05 AI 협업·대화기록</a> 폴더에 둡니다.
-  </p>
-</main>
+    /* ── 유틸 ───────────────────────────── */
+    function esc(s) {
+      if (s === null || s === undefined) return "";
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
 
-<script>
-(() => {
-  const KEY = 'ai-collab-launcher-theme';
-  const btn = document.getElementById('themeBtn');
-  function setTheme(dark) {
-    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-    btn.setAttribute('aria-label', dark ? '라이트 모드로 전환' : '다크 모드로 전환');
-    try { localStorage.setItem(KEY, dark ? 'dark' : 'light'); } catch (e) {}
-  }
-  let saved = null; try { saved = localStorage.getItem(KEY); } catch (e) {}
-  setTheme(saved === 'dark');
-  btn.addEventListener('click', () => setTheme(document.documentElement.dataset.theme !== 'dark'));
+    function pad(n) { return (n < 10 ? "0" : "") + n; }
 
-  fetch('data/collabs.json', { cache: 'no-store' })
-    .then((r) => (r.ok ? r.json() : Promise.reject(new Error(r.status))))
-    .then((json) => {
-      const arr = Array.isArray(json) ? json : (json && json.collabs) || [];
-      const c = { '진행 중': 0, '대기·예정': 0, '완료': 0 };
-      arr.forEach((it) => {
-        let s = it.status;
-        if (s === 'run' || s === '운영 중') s = '진행 중';
-        if (s === 'wait') s = '대기·예정';
-        if (s === 'done') s = '완료';
-        if (c[s] != null) c[s] += 1;
+    function clean(s) { return String(s === null || s === undefined ? "" : s).replace(/`/g, ""); }
+
+    function nowText() {
+      const d = new Date();
+      return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + " " + pad(d.getHours()) + ":" + pad(d.getMinutes());
+    }
+
+    function todayText() {
+      const d = new Date();
+      return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+    }
+
+    function stampText(v) {
+      if (!v) return "—";
+      return String(v);
+    }
+
+    function normalize(c) {
+      const version = Number(c.version) > 0 ? Number(c.version) : 1;
+      return {
+        id: c.id,
+        version: version,
+        rootId: c.rootId || c.id,
+        parentId: c.parentId || null,
+        supersededById: c.supersededById || null,
+        title: c.title || "(제목 없음)",
+        tag: c.tag || c.project || "",
+        status: STATUS_LIST.indexOf(c.status) !== -1 ? c.status : "진행 중",
+        date: c.date || "",
+        updatedAt: c.updatedAt || "",
+        pm: /PM$/.test(String(c.pm || "")) ? c.pm : String(c.pm || "피클") + " PM",
+        stage: c.stage || "",
+        purpose: c.purpose || "",
+        detail: c.detail || "",
+        next: c.next || "",
+        steps: Array.isArray(c.steps) ? c.steps.map(function (s) {
+          return { who: s.who || "", what: s.what || "", state: (s.state === "done" || s.state === "current") ? s.state : "todo" };
+        }) : [],
+        log: Array.isArray(c.log) ? c.log : [],
+        artifacts: Array.isArray(c.artifacts) ? c.artifacts : [],
+        reopen: c.reopen && typeof c.reopen === "object" ? c.reopen : null,
+        previousSummary: c.previousSummary || "",
+        driveUrl: c.driveUrl || DEFAULT_DRIVE_URL
+      };
+    }
+
+    function findItem(id) {
+      return state.items.find(function (x) { return x.id === id; });
+    }
+
+    /* ── 데이터 ─────────────────────────── */
+    async function loadData() {
+      let base = FALLBACK;
+      try {
+        const res = await fetch("data/collabs.json", { cache: "no-store" });
+        if (res.ok) {
+          const json = await res.json();
+          const arr = Array.isArray(json.collabs) ? json.collabs : (Array.isArray(json.items) ? json.items : null);
+          if (arr && arr.length) {
+            base = {
+              driveFolderUrl: json.driveFolderUrl || DEFAULT_DRIVE_URL,
+              updatedAt: json.updatedAt || "",
+              items: arr.map(normalize)
+            };
+          }
+        }
+      } catch (e) {
+        /* file:// 이거나 파일이 없으면 폴백 */
+      }
+
+      state.driveFolderUrl = base.driveFolderUrl || DEFAULT_DRIVE_URL;
+      state.updatedAt = base.updatedAt || nowText();
+
+      let saved = null;
+      try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null"); } catch (e) { saved = null; }
+
+      if (saved && Array.isArray(saved.items) && saved.items.length) {
+        state.items = saved.items.map(normalize);
+        state.updatedAt = saved.updatedAt || state.updatedAt;
+      } else {
+        state.items = base.items;
+      }
+
+      el.driveLink.href = state.driveFolderUrl;
+    }
+
+    function persist() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ updatedAt: state.updatedAt, items: state.items }));
+      } catch (e) { /* 저장 실패는 무시 */ }
+    }
+
+    function touch() {
+      state.updatedAt = nowText();
+      persist();
+      renderMeta();
+    }
+
+    function renderMeta() {
+      el.updatedAt.textContent = "기준일 " + stampText(state.updatedAt);
+      const counts = { "진행 중": 0, "대기·예정": 0, "완료": 0 };
+      state.items.forEach(function (i) { if (counts[i.status] !== undefined) counts[i.status] += 1; });
+      el.count.textContent = "전체 " + state.items.length + "건 · 진행 중 " + counts["진행 중"] + " · 대기·예정 " + counts["대기·예정"] + " · 완료 " + counts["완료"];
+    }
+
+    /* ── 배지 ───────────────────────────── */
+    function statusClass(status) {
+      if (status === "진행 중") return "st-active";
+      if (status === "대기·예정") return "st-wait";
+      return "st-done";
+    }
+
+    function pmClass(pm) {
+      if (String(pm).indexOf("피클") !== -1) return "pm-pickle";
+      if (String(pm).indexOf("뮤즈") !== -1) return "pm-muse";
+      return "pm-gemini";
+    }
+
+    /* ── 렌더 ───────────────────────────── */
+    function relayHtml(item) {
+      if (!item.steps || !item.steps.length) return "";
+      return '<ol class="relay" aria-label="진행 단계">' + item.steps.map(function (s) {
+        const cls = s.state === "done" ? "done" : (s.state === "current" ? "current" : "todo");
+        const mark = s.state === "done" ? "✓" : "";
+        const aria = s.state === "done" ? "완료" : (s.state === "current" ? "진행 중" : "예정");
+        return '<li class="' + cls + '" title="' + esc(s.who + " — " + s.what + " (" + aria + ")") + '">' +
+          '<span class="dot" aria-hidden="true">' + mark + '</span>' +
+          '<span class="who">' + esc(s.who) + '</span>' +
+          '<span class="what">' + esc(s.what) + '</span>' +
+          '</li>';
+      }).join("") + '</ol>';
+    }
+
+    function chainBadge(item) {
+      if (!item.supersededById) return "";
+      const child = findItem(item.supersededById);
+      if (!child) return '<span class="chain-badge">이어짐</span>';
+      const label = child.status === "완료" ? ("v" + child.version + " 완료") : ("v" + child.version + " 이어짐");
+      return '<span class="chain-badge">' + esc(label) + '</span>';
+    }
+
+    function versionChip(item) {
+      if (!item.parentId && !item.supersededById && item.version <= 1) return "";
+      return '<span class="version-chip">v' + esc(item.version) + '</span>';
+    }
+
+    function stepText(item) {
+      if (item.steps && item.steps.length) {
+        return item.steps.map(function (s) {
+          const m = s.state === "done" ? "완료" : (s.state === "current" ? "현재" : "예정");
+          return s.who + " " + s.what + "(" + m + ")";
+        }).join(" → ");
+      }
+      return item.stage || "-";
+    }
+
+    function renderList() {
+      const q = state.query.trim().toLowerCase();
+      const items = state.items.filter(function (item) {
+        if (state.tagFilter !== "전체" && item.tag !== state.tagFilter) return false;
+        if (state.statusFilter !== "전체" && item.status !== state.statusFilter) return false;
+        if (!q) return true;
+        const hay = [item.title, item.tag, item.stage, item.purpose, item.detail, item.next, item.pm,
+          (item.steps || []).map(function (s) { return s.who + " " + s.what; }).join(" ")].join(" ").toLowerCase();
+        return hay.indexOf(q) !== -1;
       });
-      document.getElementById('lvRun').textContent = '진행 중 ' + c['진행 중'];
-      document.getElementById('lvWait').textContent = '대기·예정 ' + c['대기·예정'];
-      document.getElementById('lvDone').textContent = '완료 ' + c['완료'];
-      document.getElementById('lvTotal').textContent = '전체 ' + arr.length + '건';
-      if (json && json.updatedAt) document.getElementById('lvUpdated').textContent = '업데이트 ' + json.updatedAt;
-    })
-    .catch(() => {});
-})();
-</script>
+
+      renderMeta();
+
+      if (!items.length) {
+        el.list.innerHTML = '<li class="empty-state">조건에 맞는 협업 건이 없습니다.</li>';
+        return;
+      }
+
+      el.list.innerHTML = items.map(function (item) {
+        const reopenBtn = item.status === "완료"
+          ? '<button type="button" class="btn-reopen" data-reopen="' + esc(item.id) + '">이 건을 v2로 재개</button>'
+          : "";
+        return '' +
+          '<li class="collab-row" data-id="' + esc(item.id) + '">' +
+            '<div class="col-meta">' +
+              '<span class="badge ' + statusClass(item.status) + '">' + esc(item.status) + '</span>' +
+              '<span class="tag-label">#' + esc(item.tag) + '</span>' +
+              chainBadge(item) +
+            '</div>' +
+            '<div class="col-main" data-open-id="' + esc(item.id) + '">' +
+              '<div class="item-title">' + esc(item.title) + versionChip(item) + '</div>' +
+              '<div class="item-stage">' + esc(item.stage) + '</div>' +
+              relayHtml(item) +
+              '<div class="row-quick-actions">' +
+                '<button type="button" class="btn-sm" data-row-dispatch="피클" data-id="' + esc(item.id) + '">피클에게</button>' +
+                '<button type="button" class="btn-sm" data-row-dispatch="제미나이" data-id="' + esc(item.id) + '">제미나이에게</button>' +
+                '<button type="button" class="btn-sm" data-row-dispatch="뮤즈" data-id="' + esc(item.id) + '">뮤즈에게</button>' +
+                '<button type="button" class="btn-sm" data-row-dispatch="챗GPT" data-id="' + esc(item.id) + '">챗GPT에게</button>' +
+                '<button type="button" class="btn-sm btn-strong-outline" data-row-dispatch="모두" data-id="' + esc(item.id) + '">모두에게 전파</button>' +
+                reopenBtn +
+              '</div>' +
+            '</div>' +
+            '<div class="col-pm">' +
+              '<span class="pm-badge ' + pmClass(item.pm) + '">' + esc(item.pm) + '</span>' +
+              '<select class="pm-select" aria-label="' + esc(item.title) + ' PM 변경" data-pm-change="' + esc(item.id) + '">' +
+                ['제미나이 PM', '뮤즈 PM', '피클 PM'].map(function (p) {
+                  return '<option value="' + p + '"' + (item.pm === p ? ' selected' : '') + '>' + p + '</option>';
+                }).join("") +
+              '</select>' +
+            '</div>' +
+            '<div class="col-date">' + esc(item.updatedAt || item.date) + '</div>' +
+          '</li>';
+      }).join("");
+    }
+
+    /* ── 프롬프트 ───────────────────────── */
+    function buildPrompt(item, target) {
+      const driveUrl = item.driveUrl || state.driveFolderUrl;
+      const pickleRule = "[피클 전용 지시 — 사용량 절약 원칙]\n" +
+        "- 무거운 초기 조사와 반박은 생략하십시오.\n" +
+        "- 드라이브 `20 AI 에이전트 > 05 AI 협업·대화기록` 폴더에 제미나이·뮤즈가 올린 완료 파일만 읽고, 최종 논리 검수·코드 반영·배포용 요약만 수행해 주십시오.\n" +
+        (item.reopen ? "- 이번 차수에서는 이전 차수 완료 파일과 이번 차수 완료 파일만 읽으십시오.\n" : "");
+
+      const rules = {
+        "피클": pickleRule,
+        "제미나이": "[제미나이 지시 — 조사·초안 전담]\n- 심층 조사, 데이터 구조화, 초안 작성을 맡아 주십시오.\n- 결과물은 마크다운(.md)으로 정리해 드라이브 `20 AI 에이전트 > 05 AI 협업·대화기록` 폴더에 올릴 수 있게 출력해 주십시오.",
+        "뮤즈": "[뮤즈 지시 — 교차검토·실무 보완 전담]\n- 제미나이의 조사·초안에 대해 1인 운영 현실성, UX 디테일, 빠진 리스크를 교차 검토해 주십시오.\n- 피클이 최종본만 읽을 수 있도록 드라이브 저장 규격에 맞춰 정리해 주십시오.",
+        "챗GPT": "[챗GPT 지시 — 초기 반박·엣지케이스]\n- 이번 건에 대해 초기 1~2회 한정으로 반박 관점과 예외 케이스만 짚어 주십시오.\n- 검토 결과는 드라이브에 취합된 뒤 피클의 최종 검수에 쓰입니다.",
+        "모두": "[전체 AI 전파 — 역할 분담 원칙]\n- 무거운 조사·초안·반박은 제미나이·뮤즈가 맡아 드라이브에 올리고, 피클은 완료 파일만 읽어 최종 검수·배포합니다.\n- 중간 파일은 드라이브에 6개월(180일) 보관 후 정리합니다.\n- 각자 아래 PM·진행 단계에 맞춰 자기 파트를 실행해 주십시오."
+      };
+
+      const lines = [];
+      lines.push("[AI 협업 전파: " + item.title + "]");
+      lines.push("- 프로젝트: " + item.tag);
+      lines.push("- 현재 상태: " + item.status + " (" + item.date + ")");
+      lines.push("- 차수: v" + (item.version || 1) + (item.parentId ? " — 이전 차수에서 이어받음" : ""));
+      lines.push("- 지정 PM(대장): " + item.pm);
+      lines.push("- 수신 대상: " + (target === "모두" ? "전체 AI (제미나이·뮤즈·챗GPT·피클)" : target));
+      lines.push("- 진행 단계: " + stepText(item));
+      lines.push("- 드라이브 폴더(05 AI 협업·대화기록): " + driveUrl);
+      if (item.previousSummary) lines.push("- 이전 차수 요약: " + item.previousSummary);
+      if (item.reopen) {
+        if (item.reopen.reason) lines.push("- 이번 차수 개선 목표: " + item.reopen.reason);
+        if (item.reopen.keep) lines.push("- 유지할 것: " + item.reopen.keep);
+        if (item.reopen.change) lines.push("- 바꿀 것: " + item.reopen.change);
+      }
+      if (item.artifacts && item.artifacts.length) {
+        lines.push("- 참고 산출물: " + item.artifacts.map(function (a) { return a.name + (a.url ? " (" + a.url + ")" : ""); }).join(", "));
+      }
+
+      const body = "\n[프로젝트 목적·배경]\n" + (item.purpose || "-") +
+        "\n\n[구체적 진행 내역]\n" + (item.detail || "-") +
+        "\n\n[다음 할 일]\n" + (item.next || "-");
+
+      return lines.join("\n") + "\n\n" + (rules[target] || rules["모두"]) + "\n" + body;
+    }
+
+    async function copyText(text, label) {
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch (e) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e2) { /* noop */ }
+        document.body.removeChild(ta);
+      }
+      showToast(label + " 프롬프트를 복사했습니다.");
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      el.toast.textContent = msg;
+      el.toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { el.toast.classList.remove("show"); }, 2600);
+    }
+
+    /* ── 드로어 ─────────────────────────── */
+    function openDrawer(id) {
+      const item = findItem(id);
+      if (!item) return;
+      state.activeId = id;
+
+      const badge = document.getElementById("drawerStatusBadge");
+      badge.textContent = item.status;
+      badge.className = "badge " + statusClass(item.status);
+
+      document.getElementById("drawerTag").textContent = "#" + item.tag;
+      document.getElementById("drawerDate").textContent = item.updatedAt || item.date;
+
+      const vChip = document.getElementById("drawerVersion");
+      if (item.version > 1 || item.parentId || item.supersededById) {
+        vChip.style.display = "";
+        vChip.textContent = "v" + item.version;
+      } else {
+        vChip.style.display = "none";
+      }
+
+      document.getElementById("drawerTitle").textContent = item.title;
+      document.getElementById("drawerStage").textContent = item.stage;
+      document.getElementById("drawerRelay").innerHTML = relayHtml(item);
+      document.getElementById("drawerPurpose").textContent = clean(item.purpose || "—");
+      document.getElementById("drawerDetail").textContent = clean(item.detail || "—");
+      document.getElementById("drawerNext").textContent = item.next || "—";
+      document.getElementById("drawerDriveLink").href = item.driveUrl || state.driveFolderUrl;
+
+      /* 이전/다음 차수 */
+      const roundBlock = document.getElementById("drawerRoundBlock");
+      const roundLabel = document.getElementById("drawerRoundLabel");
+      const roundBody = document.getElementById("drawerRoundBody");
+      let roundHtml = "";
+      if (item.parentId) {
+        const parent = findItem(item.parentId);
+        roundLabel.textContent = "이전 차수";
+        roundHtml += parent
+          ? '<div class="round-item"><div class="rt">v' + esc(parent.version) + ' · ' + esc(parent.title) + ' <span class="tag-label">(' + esc(parent.status) + ')</span></div>' +
+            '<div class="rs">' + esc(parent.stage) + '</div>' +
+            '<div class="rs">' + esc(parent.purpose || "") + '</div>' +
+            '<button type="button" class="btn-sm" data-open-round="' + esc(parent.id) + '">이전 기록 열기</button></div>'
+          : '<div class="round-item"><div class="rs">이전 차수 기록을 찾을 수 없습니다.</div></div>';
+        if (item.artifacts && item.artifacts.length) {
+          roundHtml += '<ul class="artifact-list">' + item.artifacts.map(function (a) {
+            return '<li>' + (a.url ? '<a href="' + esc(a.url) + '" target="_blank" rel="noopener noreferrer" style="color:inherit;">' + esc(a.name) + '</a>' : esc(a.name)) + '</li>';
+          }).join("") + '</ul>';
+        }
+      }
+      if (item.supersededById) {
+        const child = findItem(item.supersededById);
+        if (child) {
+          roundLabel.textContent = item.parentId ? "이전·다음 차수" : "다음 차수";
+          roundHtml += '<div class="round-item"><div class="rt">v' + esc(child.version) + ' · ' + esc(child.title);
+          roundHtml += ' <span class="chain-badge">' + (child.status === "완료" ? "최신 차수 완료" : "이어서 진행 중") + '</span></div>';
+          roundHtml += '<div class="rs">' + esc(child.stage) + '</div>';
+          if (child.reopen && child.reopen.reason) roundHtml += '<div class="rs">개선 목표 — ' + esc(child.reopen.reason) + '</div>';
+          roundHtml += '<button type="button" class="btn-sm" data-open-round="' + esc(child.id) + '">이어지는 기록 열기</button></div>';
+        }
+      }
+      if (roundHtml) {
+        roundBlock.style.display = "";
+        roundBody.innerHTML = roundHtml;
+      } else {
+        roundBlock.style.display = "none";
+      }
+
+      /* 재개 조건 */
+      const roInfo = document.getElementById("drawerReopenInfo");
+      if (item.reopen && (item.reopen.reason || item.reopen.keep || item.reopen.change)) {
+        const parts = [];
+        if (item.reopen.reason) parts.push("개선 목표\n- " + item.reopen.reason);
+        if (item.reopen.keep) parts.push("유지\n- " + item.reopen.keep);
+        if (item.reopen.change) parts.push("변경\n- " + item.reopen.change);
+        if (item.reopen.reopenedAt) parts.push("재개 " + item.reopen.reopenedAt);
+        document.getElementById("drawerReopenBody").textContent = parts.join("\n\n");
+        roInfo.style.display = "";
+      } else {
+        roInfo.style.display = "none";
+      }
+
+      document.getElementById("drawerPmSelect").value = item.pm;
+      document.getElementById("drawerStatusSelect").value = item.status;
+      document.getElementById("promptPreviewBox").textContent = "버튼을 누르면 맞춤형 프롬프트가 클립보드에 복사되고 여기에 표시됩니다.";
+
+      const reopenBtn = document.getElementById("drawerReopenBtn");
+      if (item.status === "완료") {
+        reopenBtn.style.display = "";
+        reopenBtn.textContent = "이 건을 v" + (item.version + 1) + "로 재개";
+        reopenBtn.setAttribute("data-target", item.id);
+      } else {
+        reopenBtn.style.display = "none";
+        reopenBtn.removeAttribute("data-target");
+      }
+
+      el.drawer.scrollTop = 0;
+      el.drawerBody.scrollTop = 0;
+      el.drawer.classList.add("open");
+      el.backdrop.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeDrawer() {
+      state.activeId = null;
+      el.drawer.classList.remove("open");
+      el.backdrop.classList.remove("open");
+      el.drawer.style.transition = "";
+      el.drawer.style.transform = "";
+      el.backdrop.style.opacity = "";
+      document.body.style.overflow = "";
+    }
+
+    /* ── 완료 건 재개 ───────────────────── */
+    function openReopenPanel(id) {
+      const parent = findItem(id);
+      if (!parent) return;
+      state.reopenFromId = id;
+      el.newPanel.classList.remove("open");
+
+      document.getElementById("reopenHeading").textContent = "다시 이어가기 — " + parent.title;
+      document.getElementById("reopenInherit").innerHTML =
+        '<span class="inherit-item"><span class="k">프로젝트</span><b>' + esc(parent.tag) + '</b></span>' +
+        '<span class="inherit-item"><span class="k">이전 차수</span><b>v' + esc(parent.version) + ' · ' + esc(parent.status) + '</b></span>' +
+        '<span class="inherit-item"><span class="k">이전 단계</span><b>' + esc(parent.stage) + '</b></span>' +
+        '<span class="inherit-item"><span class="k">드라이브</span><b>기존 폴더 이어받음</b></span>' +
+        '<span class="inherit-item"><span class="k">재개</span><b>' + esc(nowText()) + '</b></span>';
+
+      document.getElementById("reopenReason").value = "";
+      document.getElementById("reopenKeep").value = "";
+      document.getElementById("reopenChange").value = "";
+      document.getElementById("reopenPm").value = parent.pm;
+
+      document.getElementById("startReopenBtn").textContent = "v" + (parent.version + 1) + " 시작 (진행 중)";
+
+      el.reopenPanel.classList.add("open");
+      el.reopenPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+      document.getElementById("reopenReason").focus();
+    }
+
+    function closeReopenPanel() {
+      state.reopenFromId = null;
+      el.reopenPanel.classList.remove("open");
+    }
+
+    function startReopen() {
+      const parent = findItem(state.reopenFromId);
+      if (!parent) { showToast("이어갈 원본 기록을 찾지 못했습니다."); return; }
+
+      const reason = document.getElementById("reopenReason").value.trim();
+      const keep = document.getElementById("reopenKeep").value.trim();
+      const change = document.getElementById("reopenChange").value.trim();
+      const firstAi = document.getElementById("reopenFirstAi").value;
+      const pm = document.getElementById("reopenPm").value;
+
+      if (!reason) {
+        showToast("개선 목표를 한 줄이라도 적어 주세요.");
+        document.getElementById("reopenReason").focus();
+        return;
+      }
+
+      const newVersion = parent.version + 1;
+      const now = nowText();
+      const id = parent.rootId + "-v" + newVersion + "-" + String(Date.now()).slice(-5);
+
+      const newItem = {
+        id: id,
+        version: newVersion,
+        rootId: parent.rootId || parent.id,
+        parentId: parent.id,
+        supersededById: null,
+        title: parent.title,
+        tag: parent.tag,
+        status: "진행 중",
+        date: todayText() + "~",
+        updatedAt: now,
+        pm: pm,
+        stage: "v" + newVersion + " 재개 — " + firstAi + " 1차 개선 착수 → 피클 최종 검수·반영",
+        purpose: "이전 차수(v" + parent.version + ")에서 완료한 결과를 바탕으로 개선하는 라운드입니다. 개선 목표: " + reason,
+        detail: "1. 이번 차수 목표\n- " + reason +
+          "\n\n2. 유지\n- " + (keep || "이전 차수 결과 그대로") +
+          "\n\n3. 변경\n- " + (change || "개선 목표에 적은 범위") +
+          "\n\n4. 이전 차수(v" + parent.version + ") 진행\n- " + (parent.stage || "-") +
+          "\n\n5. 남은 것\n- " + firstAi + " 1차 개선안 작성 → 피클 검수·반영",
+        next: firstAi + " 1차 개선안 작성, 결과를 드라이브에 저장",
+        steps: [
+          { who: firstAi, what: reason.length > 26 ? reason.slice(0, 26) + "…" : reason, state: "current" },
+          { who: "피클", what: "최종 검수", state: "todo" },
+          { who: "피클", what: "반영·배포", state: "todo" }
+        ],
+        log: [
+          { when: todayText(), who: "한성", text: "v" + parent.version + "를 이어 v" + newVersion + "로 재개" }
+        ],
+        artifacts: parent.artifacts && parent.artifacts.length ? parent.artifacts.slice() : [],
+        reopen: { reason: reason, keep: keep, change: change, reopenedAt: now },
+        previousSummary: [parent.title, "v" + parent.version + " · " + parent.stage, parent.purpose].filter(Boolean).join(" / "),
+        driveUrl: parent.driveUrl || state.driveFolderUrl
+      };
+
+      parent.supersededById = id;
+      parent.updatedAt = now;
+
+      state.items.unshift(newItem);
+      state.tagFilter = "전체";
+      state.statusFilter = "전체";
+      document.querySelectorAll("#tagFilterGroup .filter-btn").forEach(function (b) {
+        b.classList.toggle("active", b.getAttribute("data-tag") === "전체");
+      });
+      el.statusSelect.value = "전체";
+      state.query = "";
+      el.search.value = "";
+
+      state.updatedAt = now;
+      persist();
+      renderList();
+      closeReopenPanel();
+      openDrawer(id);
+      showToast("v" + newVersion + " 차수를 열었습니다. 이전 차수 기록과 드라이브 경로를 이어받았습니다.");
+    }
+
+    /* ── 이벤트 ─────────────────────────── */
+    function bindEvents() {
+      document.getElementById("themeToggleBtn").addEventListener("click", function () {
+        const isDark = document.documentElement.classList.toggle("dark");
+        localStorage.setItem(THEME_KEY, isDark ? "dark" : "light");
+        this.textContent = isDark ? "라이트 모드" : "다크 모드";
+      });
+
+      document.getElementById("toggleNewFormBtn").addEventListener("click", function () {
+        closeReopenPanel();
+        el.newPanel.classList.toggle("open");
+        if (el.newPanel.classList.contains("open")) document.getElementById("newTitle").focus();
+      });
+      document.getElementById("closeNewFormBtn").addEventListener("click", function () { el.newPanel.classList.remove("open"); });
+
+      document.querySelectorAll("[data-new-dispatch]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const target = btn.getAttribute("data-new-dispatch");
+          const temp = {
+            title: document.getElementById("newTitle").value.trim() || "신규 AI 협업 요청",
+            tag: document.getElementById("newTag").value,
+            pm: document.getElementById("newPm").value,
+            stage: document.getElementById("newStage").value.trim() || "제미나이 1차 조사 → 뮤즈 반박 → 피클 최종 검수·반영",
+            status: document.getElementById("newStatus").value,
+            date: document.getElementById("newDate").value.trim() || nowText(),
+            purpose: document.getElementById("newPurpose").value.trim(),
+            detail: document.getElementById("newDetail").value.trim(),
+            next: "",
+            version: 1,
+            steps: [],
+            driveUrl: state.driveFolderUrl
+          };
+          copyText(buildPrompt(temp, target), target === "모두" ? "전체 AI" : target);
+        });
+      });
+
+      document.getElementById("saveNewCollabBtn").addEventListener("click", function () {
+        const title = document.getElementById("newTitle").value.trim();
+        if (!title) { showToast("협업 제목을 입력해 주세요."); document.getElementById("newTitle").focus(); return; }
+        const stage = document.getElementById("newStage").value.trim();
+        const purpose = document.getElementById("newPurpose").value.trim();
+        const detail = document.getElementById("newDetail").value.trim();
+        const status = document.getElementById("newStatus").value;
+        const now = nowText();
+        const id = "collab-" + Date.now();
+        state.items.unshift({
+          id: id,
+          version: 1,
+          rootId: id,
+          parentId: null,
+          supersededById: null,
+          title: title,
+          tag: document.getElementById("newTag").value,
+          status: status,
+          date: document.getElementById("newDate").value.trim() || now,
+          updatedAt: now,
+          pm: document.getElementById("newPm").value,
+          stage: stage || "단계 미정",
+          purpose: purpose || "—",
+          detail: detail || "—",
+          next: "첫 담당 AI 지정 후 드라이브에 결과 저장",
+          steps: [],
+          log: [{ when: todayText(), who: "한성", text: "새 협업 등록" }],
+          artifacts: [],
+          reopen: null,
+          previousSummary: "",
+          driveUrl: state.driveFolderUrl
+        });
+        state.updatedAt = now;
+        persist();
+        renderList();
+        document.getElementById("newTitle").value = "";
+        document.getElementById("newStage").value = "";
+        document.getElementById("newPurpose").value = "";
+        document.getElementById("newDetail").value = "";
+        el.newPanel.classList.remove("open");
+        showToast("새 협업 항목을 추가했습니다.");
+      });
+
+      /* 재개 패널 */
+      document.getElementById("closeReopenBtn").addEventListener("click", closeReopenPanel);
+      document.getElementById("cancelReopenBtn").addEventListener("click", closeReopenPanel);
+      document.getElementById("startReopenBtn").addEventListener("click", startReopen);
+      document.getElementById("drawerReopenBtn").addEventListener("click", function () {
+        const id = this.getAttribute("data-target");
+        closeDrawer();
+        if (id) openReopenPanel(id);
+      });
+
+      /* 태그 칩 */
+      document.getElementById("tagFilterGroup").addEventListener("click", function (e) {
+        const btn = e.target.closest("[data-tag]");
+        if (!btn) return;
+        document.querySelectorAll("#tagFilterGroup .filter-btn").forEach(function (b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+        state.tagFilter = btn.getAttribute("data-tag");
+        renderList();
+      });
+
+      /* 상태 셀렉트 */
+      el.statusSelect.addEventListener("change", function () {
+        state.statusFilter = this.value;
+        renderList();
+      });
+
+      el.search.addEventListener("input", function () {
+        state.query = this.value;
+        renderList();
+      });
+
+      /* JSON 내보내기 */
+      document.getElementById("exportJsonBtn").addEventListener("click", function () {
+        const payload = {
+          driveFolderUrl: state.driveFolderUrl,
+          driveFolderName: "20 AI 에이전트 > 05 AI 협업·대화기록",
+          updatedAt: state.updatedAt,
+          collabs: state.items
+        };
+        copyText(JSON.stringify(payload, null, 2), "collabs.json");
+      });
+
+      /* 리스트 위임 */
+      el.list.addEventListener("click", function (e) {
+        const reopenBtn = e.target.closest("[data-reopen]");
+        if (reopenBtn) { openReopenPanel(reopenBtn.getAttribute("data-reopen")); return; }
+
+        const dispatchBtn = e.target.closest("[data-row-dispatch]");
+        if (dispatchBtn) {
+          const item = findItem(dispatchBtn.getAttribute("data-id"));
+          const target = dispatchBtn.getAttribute("data-row-dispatch");
+          if (item) copyText(buildPrompt(item, target), target === "모두" ? "전체 AI" : target);
+          return;
+        }
+
+        const openTarget = e.target.closest("[data-open-id]");
+        if (openTarget) openDrawer(openTarget.getAttribute("data-open-id"));
+      });
+
+      el.list.addEventListener("change", function (e) {
+        const sel = e.target.closest("[data-pm-change]");
+        if (!sel) return;
+        const item = findItem(sel.getAttribute("data-pm-change"));
+        if (!item) return;
+        item.pm = sel.value;
+        item.updatedAt = nowText();
+        touch();
+        renderList();
+        showToast("PM을 " + item.pm + "으로 바꿨습니다.");
+      });
+
+      /* 드로어 내부 */
+      document.getElementById("drawerPmSelect").addEventListener("change", function () {
+        const item = findItem(state.activeId);
+        if (!item) return;
+        item.pm = this.value;
+        item.updatedAt = nowText();
+        touch();
+        renderList();
+        showToast("PM을 " + item.pm + "으로 바꿨습니다.");
+      });
+
+      document.getElementById("drawerStatusSelect").addEventListener("change", function () {
+        const item = findItem(state.activeId);
+        if (!item) return;
+        item.status = this.value;
+        item.updatedAt = nowText();
+        const badge = document.getElementById("drawerStatusBadge");
+        badge.textContent = item.status;
+        badge.className = "badge " + statusClass(item.status);
+        touch();
+        renderList();
+        openDrawer(item.id);
+        showToast("상태를 " + item.status + "(으)로 바꿨습니다.");
+      });
+
+      el.drawerBody.addEventListener("click", function (e) {
+        const roundBtn = e.target.closest("[data-open-round]");
+        if (roundBtn) { openDrawer(roundBtn.getAttribute("data-open-round")); }
+      });
+
+      document.querySelectorAll("[data-drawer-dispatch]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const item = findItem(state.activeId);
+          if (!item) return;
+          const target = btn.getAttribute("data-drawer-dispatch");
+          const prompt = buildPrompt(item, target);
+          document.getElementById("promptPreviewBox").textContent = prompt;
+          copyText(prompt, target === "모두" ? "전체 AI" : target);
+        });
+      });
+
+      document.getElementById("closeDrawerBtn").addEventListener("click", closeDrawer);
+      el.backdrop.addEventListener("click", closeDrawer);
+      document.addEventListener("keydown", function (e) {
+        if (e.key !== "Escape") return;
+        if (el.drawer.classList.contains("open")) closeDrawer();
+        else if (el.reopenPanel.classList.contains("open")) closeReopenPanel();
+      });
+
+      initSwipe();
+    }
+
+    /* ── 모바일 아래로 스와이프 닫기 ────── */
+    function initSwipe() {
+      const drawer = el.drawer;
+      const body = el.drawerBody;
+      const backdrop = el.backdrop;
+
+      let startY = 0, lastY = 0, startTime = 0, dragging = false, pointerId = null;
+
+      function isMobile() { return window.matchMedia("(max-width: 768px)").matches; }
+
+      function onStart(e) {
+        if (!isMobile() || !drawer.classList.contains("open")) return;
+        if (e.touches && e.touches.length !== 1) return;
+        if (body.scrollTop > 0) return;
+        const t = e.touches ? e.touches[0] : e;
+        startY = t.clientY;
+        lastY = t.clientY;
+        startTime = Date.now();
+        dragging = true;
+        drawer.style.transition = "none";
+      }
+
+      function onMove(e) {
+        if (!dragging) return;
+        const t = e.touches ? e.touches[0] : e;
+        lastY = t.clientY;
+        const dy = Math.max(0, lastY - startY);
+        drawer.style.transform = "translateY(" + dy + "px)";
+        backdrop.style.opacity = String(Math.max(0, 1 - dy / 420));
+      }
+
+      function onEnd() {
+        if (!dragging) return;
+        dragging = false;
+        const dy = Math.max(0, lastY - startY);
+        const dt = Math.max(1, Date.now() - startTime);
+        const velocity = dy / dt;
+        const shouldClose = dy > 96 || (dy > 36 && velocity > 0.5);
+
+        if (shouldClose) {
+          drawer.style.transition = "transform .22s ease-out";
+          drawer.style.transform = "translateY(100%)";
+          window.setTimeout(function () { closeDrawer(); }, 210);
+        } else {
+          drawer.style.transition = "transform .26s cubic-bezier(.22,1,.36,1)";
+          drawer.style.transform = "translateY(0)";
+          backdrop.style.opacity = "";
+          window.setTimeout(function () {
+            if (drawer.classList.contains("open")) {
+              drawer.style.transition = "";
+              drawer.style.transform = "";
+            }
+          }, 280);
+        }
+      }
+
+      drawer.addEventListener("touchstart", onStart, { passive: true });
+      drawer.addEventListener("touchmove", onMove, { passive: true });
+      drawer.addEventListener("touchend", onEnd, { passive: true });
+      drawer.addEventListener("touchcancel", onEnd, { passive: true });
+
+      /* 실제 마우스 드래그(모바일 뷰포트 확인용) */
+      drawer.addEventListener("pointerdown", function (e) {
+        if (e.pointerType === "touch") return;
+        if (!isMobile() || !drawer.classList.contains("open") || body.scrollTop > 0) return;
+        pointerId = e.pointerId;
+        startY = e.clientY; lastY = e.clientY; startTime = Date.now();
+        dragging = true;
+        drawer.style.transition = "none";
+      });
+      drawer.addEventListener("pointermove", function (e) {
+        if (!dragging || pointerId === null) return;
+        lastY = e.clientY;
+        const dy = Math.max(0, lastY - startY);
+        drawer.style.transform = "translateY(" + dy + "px)";
+        backdrop.style.opacity = String(Math.max(0, 1 - dy / 420));
+      });
+      drawer.addEventListener("pointerup", function () {
+        if (pointerId === null) return;
+        pointerId = null;
+        onEnd();
+      });
+      drawer.addEventListener("pointercancel", function () {
+        if (pointerId === null) return;
+        pointerId = null;
+        onEnd();
+      });
+    }
+
+    async function init() {
+      if (localStorage.getItem(THEME_KEY) === "dark") {
+        document.documentElement.classList.add("dark");
+        document.getElementById("themeToggleBtn").textContent = "라이트 모드";
+      }
+      await loadData();
+      bindEvents();
+      renderList();
+    }
+
+    init();
+  </script>
 </body>
 </html>
