@@ -1122,6 +1122,7 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+  <script src="https://newrangx.github.io/dsync.js?v=1"></script>
   <script>
     const DEFAULT_DRIVE_URL = "https://drive.google.com/drive/folders/1EahBHQln0BkfgKE0NZrCEsX5JezoTnXZ";
     const STORAGE_KEY = "newrang_ai_collabs_v3";
@@ -1289,6 +1290,57 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify({ updatedAt: state.updatedAt, baseUpdatedAt: state.baseUpdatedAt, items: state.items }));
       } catch (e) { /* 저장 실패는 무시 */ }
+      pushSync();
+    }
+
+    /* ── 폰·PC 동기화 (진행 상태·PM·전파 기록·v2 재개 요청) ──
+       건마다 updatedAt이 더 최근인 쪽을 남겨 두 기기 기록을 합친다. */
+    const SYNC_APP = "collab";
+    let sync = null;
+    let syncReady = false;
+
+    function itemStamp(it) { return String(it && (it.updatedAt || it.date) || ""); }
+
+    function mergeItems(local, remote) {
+      const map = new Map();
+      (remote || []).forEach(function (i) { if (i && i.id) map.set(i.id, i); });
+      (local || []).forEach(function (i) {
+        if (!i || !i.id) return;
+        const r = map.get(i.id);
+        if (!r) { map.set(i.id, i); return; }
+        if (itemStamp(i) >= itemStamp(r)) map.set(i.id, i);   // 같은 시각이면 이 기기 것을 남긴다
+      });
+      return Array.from(map.values());
+    }
+
+    function pushSync() {
+      if (!sync || !syncReady || !sync.status || sync.status() !== "on") return;
+      sync.put("state", { items: state.items, at: new Date().toISOString() });
+    }
+
+    function applyRemote(value) {
+      if (!value || !Array.isArray(value.items)) return;
+      const remoteItems = value.items.map(normalize);
+      const merged = mergeItems(state.items, remoteItems);
+      const changedHere = !DSync.sameJSON(merged, state.items);
+      const changedThere = !DSync.sameJSON(merged, remoteItems);
+      if (changedHere) {
+        state.items = merged;
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({ updatedAt: state.updatedAt, baseUpdatedAt: state.baseUpdatedAt, items: state.items }));
+        } catch (e) {}
+        renderList();
+        renderMeta();
+      }
+      if (changedThere && sync) sync.put("state", { items: merged, at: new Date().toISOString() });
+    }
+
+    function initSync() {
+      syncReady = true;
+      if (!window.DSync) return;
+      sync = DSync.open(SYNC_APP);
+      sync.on(function (key, value) { if (key === "state") applyRemote(value); });
+      sync.start();
     }
 
     function touch() {
@@ -2031,6 +2083,7 @@
       await loadData();
       bindEvents();
       renderList();
+      initSync();
     }
 
     init();
