@@ -700,6 +700,14 @@
     }
     .page-foot a { color: var(--text-secondary); text-decoration: none; border-bottom: 1px solid var(--border); }
     .page-foot a:hover { color: var(--text-primary); }
+    .page-foot code {
+      font-family: inherit;
+      font-size: 12.5px;
+      background: var(--surface-sub);
+      border: 1px solid var(--border-light);
+      border-radius: 4px;
+      padding: 1px 5px;
+    }
 
     /* ── 모바일 390px ───────────────────── */
     @media (max-width: 768px) {
@@ -948,10 +956,7 @@
     <ul id="collabList" class="collab-list"></ul>
 
     <div class="page-foot">
-      <span>이전 3안 비교 화면(참고):</span>
-      <a href="gemini.html">제미나이 안</a>
-      <a href="muse.html">뮤즈 안</a>
-      <a href="pickle.html">피클 안</a>
+      <span>데이터: <code>data/collabs.json</code> — 항목을 추가하면 화면에 바로 반영됩니다.</span>
     </div>
   </div>
 
