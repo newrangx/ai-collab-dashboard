@@ -1340,7 +1340,9 @@
       if (!window.DSync) return;
       sync = DSync.open(SYNC_APP);
       sync.on(function (key, value) { if (key === "state") applyRemote(value); });
-      sync.start();
+      sync.start().then(function (ok) {
+        if (ok && sync.value("state") === undefined) sync.put("state", { items: state.items, at: new Date().toISOString() });
+      });
     }
 
     function touch() {
