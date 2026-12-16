@@ -195,6 +195,51 @@
     }
     .drive-link-btn:hover { background: var(--surface-sub); }
 
+    /* ── 결과물 바로가기 ─────────────────── */
+    .result-link-line { margin-top: -2px; }
+    .result-link-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1px;
+      line-height: 1.3;
+    }
+    .result-link-inline:hover { color: var(--text-primary); border-bottom-color: var(--text-primary); }
+
+    .result-open-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 0 18px;
+      border-radius: 6px;
+      background: var(--accent);
+      color: var(--accent-text);
+      border: 1px solid var(--accent);
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .result-open-btn:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .result-open-btn .arrow { font-weight: 700; }
+
+    .result-meta { margin-top: 8px; display: flex; flex-direction: column; gap: 3px; }
+    .result-name { font-size: 14px; font-weight: 600; color: var(--text-secondary); }
+    .result-url-line {
+      font-size: 13.5px;
+      font-weight: 400;
+      color: var(--text-muted);
+      overflow-wrap: anywhere;
+    }
+    .result-url-line a { color: var(--text-muted); text-decoration: none; }
+    .result-url-line a:hover { color: var(--text-primary); text-decoration: underline; text-underline-offset: 2px; }
+
     /* ── 접힘 패널 (새 협업 요청 · 재개) ─── */
     .panel { display: none; padding: 20px 0 22px; border-bottom: 1px solid var(--border); }
     .panel.open { display: block; }
@@ -840,6 +885,14 @@
           <input type="text" id="newStage" class="input-field" placeholder="예: 제미나이 조사 → 뮤즈 교차검토 → 피클 최종 검수·반영" />
         </div>
         <div class="form-group span-2">
+          <label for="newResultUrl">결과물 URL (선택 — 배포된 주소)</label>
+          <input type="url" id="newResultUrl" class="input-field" placeholder="https://newrangx.github.io/..." />
+        </div>
+        <div class="form-group span-2">
+          <label for="newResultLabel">결과물 이름 (선택)</label>
+          <input type="text" id="newResultLabel" class="input-field" placeholder="예: 글반장 오늘의 운세 — 타로 2탭 반영본" />
+        </div>
+        <div class="form-group span-2">
           <label for="newPurpose">목적·배경 (드로어 하부)</label>
           <textarea id="newPurpose" class="input-field" placeholder="왜 이 협업을 하는지 두 줄 이내로."></textarea>
         </div>
@@ -857,7 +910,7 @@
         </div>
         <div class="form-group">
           <label for="newDate">기준일</label>
-          <input type="text" id="newDate" class="input-field" placeholder="2026-12-16 19:18" />
+          <input type="text" id="newDate" class="input-field" placeholder="2026-12-16 22:30" />
         </div>
       </div>
       <div class="dispatch-bar">
@@ -909,6 +962,10 @@
             <option value="뮤즈 PM">뮤즈 PM</option>
             <option value="피클 PM">피클 PM</option>
           </select>
+        </div>
+        <div class="form-group span-4">
+          <label for="reopenResultUrl">결과물 URL (선택 — 이번 차수에서 갱신·확인할 주소)</label>
+          <input type="url" id="reopenResultUrl" class="input-field" placeholder="https://newrangx.github.io/..." />
         </div>
       </div>
       <div class="dispatch-bar">
@@ -981,6 +1038,11 @@
     </div>
 
     <div class="drawer-body" id="drawerBody">
+      <div class="detail-block" id="drawerResultBlock" style="display:none;">
+        <div class="detail-label">배포 결과물</div>
+        <div id="drawerResultBody"></div>
+      </div>
+
       <div class="detail-block" id="drawerRelayBlock">
         <div class="detail-label">진행 단계</div>
         <div id="drawerRelay"></div>
@@ -1066,7 +1128,7 @@
 
     const FALLBACK = {
       driveFolderUrl: DEFAULT_DRIVE_URL,
-      updatedAt: "2026-12-16 19:18",
+      updatedAt: "2026-12-16 22:30",
       items: [
         {
           id: "tarot-ui-20261216", version: 1, rootId: "tarot-ui-20261216", parentId: null, supersededById: null,
@@ -1079,6 +1141,8 @@
           steps: [{ who: "제미나이·뮤즈", what: "UI/UX 협의", state: "done" }, { who: "피클", what: "반영", state: "done" }, { who: "피클", what: "배포 완료", state: "done" }],
           log: [{ when: "2026-12-16", who: "피클", text: "협의 결과 반영 후 배포 완료" }],
           artifacts: [], reopen: null, previousSummary: "",
+          resultLabel: "글반장 오늘의 운세 — 타로 2탭·이미지 반영본",
+          resultUrl: "https://newrangx.github.io/banjang/sample-fortune.html",
           driveUrl: DEFAULT_DRIVE_URL
         }
       ]
@@ -1123,6 +1187,14 @@
 
     function clean(s) { return String(s === null || s === undefined ? "" : s).replace(/`/g, ""); }
 
+    /* 결과물 주소는 스킴이 없으면 https로 붙인다. */
+    function normalizeUrl(u) {
+      const v = String(u === null || u === undefined ? "" : u).trim();
+      if (!v) return "";
+      if (/^https?:\/\//i.test(v)) return v;
+      return "https://" + v.replace(/^\/+/, "");
+    }
+
     function nowText() {
       const d = new Date();
       return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + " " + pad(d.getHours()) + ":" + pad(d.getMinutes());
@@ -1163,6 +1235,8 @@
         artifacts: Array.isArray(c.artifacts) ? c.artifacts : [],
         reopen: c.reopen && typeof c.reopen === "object" ? c.reopen : null,
         previousSummary: c.previousSummary || "",
+        resultLabel: c.resultLabel || "",
+        resultUrl: normalizeUrl(c.resultUrl),
         driveUrl: c.driveUrl || DEFAULT_DRIVE_URL
       };
     }
@@ -1286,7 +1360,7 @@
         if (state.tagFilter !== "전체" && item.tag !== state.tagFilter) return false;
         if (state.statusFilter !== "전체" && item.status !== state.statusFilter) return false;
         if (!q) return true;
-        const hay = [item.title, item.tag, item.stage, item.purpose, item.detail, item.next, item.pm,
+        const hay = [item.title, item.tag, item.stage, item.purpose, item.detail, item.next, item.pm, item.resultLabel, item.resultUrl,
           (item.steps || []).map(function (s) { return s.who + " " + s.what; }).join(" ")].join(" ").toLowerCase();
         return hay.indexOf(q) !== -1;
       });
@@ -1312,6 +1386,9 @@
             '<div class="col-main" data-open-id="' + esc(item.id) + '">' +
               '<div class="item-title">' + esc(item.title) + versionChip(item) + '</div>' +
               '<div class="item-stage">' + esc(item.stage) + '</div>' +
+              (item.resultUrl
+                ? '<div class="result-link-line"><a class="result-link-inline" href="' + esc(item.resultUrl) + '" target="_blank" rel="noopener noreferrer" data-result-link="1" title="' + esc(item.resultUrl) + '">결과물 바로가기 <span aria-hidden="true">↗</span></a></div>'
+                : "") +
               relayHtml(item) +
               '<div class="row-quick-actions">' +
                 '<button type="button" class="btn-sm" data-row-dispatch="피클" data-id="' + esc(item.id) + '">피클에게</button>' +
@@ -1365,6 +1442,9 @@
         if (item.reopen.reason) lines.push("- 이번 차수 개선 목표: " + item.reopen.reason);
         if (item.reopen.keep) lines.push("- 유지할 것: " + item.reopen.keep);
         if (item.reopen.change) lines.push("- 바꿀 것: " + item.reopen.change);
+      }
+      if (item.resultUrl) {
+        lines.push("- 배포 결과물: " + (item.resultLabel ? item.resultLabel + " — " : "") + item.resultUrl);
       }
       if (item.artifacts && item.artifacts.length) {
         lines.push("- 참고 산출물: " + item.artifacts.map(function (a) { return a.name + (a.url ? " (" + a.url + ")" : ""); }).join(", "));
@@ -1424,6 +1504,22 @@
 
       document.getElementById("drawerTitle").textContent = item.title;
       document.getElementById("drawerStage").textContent = item.stage;
+
+      /* 배포 결과물 — 주소가 있는 항목만 버튼 + 실제 URL을 보여 준다 */
+      const resultBlock = document.getElementById("drawerResultBlock");
+      const resultBody = document.getElementById("drawerResultBody");
+      if (item.resultUrl) {
+        resultBody.innerHTML = '' +
+          '<a class="result-open-btn" href="' + esc(item.resultUrl) + '" target="_blank" rel="noopener noreferrer">결과물 바로가기 <span class="arrow" aria-hidden="true">↗</span></a>' +
+          '<div class="result-meta">' +
+            (item.resultLabel ? '<div class="result-name">' + esc(item.resultLabel) + '</div>' : "") +
+            '<div class="result-url-line"><a href="' + esc(item.resultUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(item.resultUrl) + '</a></div>' +
+          '</div>';
+        resultBlock.style.display = "";
+      } else {
+        resultBody.innerHTML = "";
+        resultBlock.style.display = "none";
+      }
       document.getElementById("drawerRelay").innerHTML = relayHtml(item);
       document.getElementById("drawerPurpose").textContent = clean(item.purpose || "—");
       document.getElementById("drawerDetail").textContent = clean(item.detail || "—");
@@ -1532,6 +1628,7 @@
       document.getElementById("reopenKeep").value = "";
       document.getElementById("reopenChange").value = "";
       document.getElementById("reopenPm").value = parent.pm;
+      document.getElementById("reopenResultUrl").value = parent.resultUrl || "";
 
       document.getElementById("startReopenBtn").textContent = "v" + (parent.version + 1) + " 시작 (진행 중)";
 
@@ -1554,6 +1651,7 @@
       const change = document.getElementById("reopenChange").value.trim();
       const firstAi = document.getElementById("reopenFirstAi").value;
       const pm = document.getElementById("reopenPm").value;
+      const resultUrl = normalizeUrl(document.getElementById("reopenResultUrl").value);
 
       if (!reason) {
         showToast("개선 목표를 한 줄이라도 적어 주세요.");
@@ -1596,6 +1694,8 @@
         artifacts: parent.artifacts && parent.artifacts.length ? parent.artifacts.slice() : [],
         reopen: { reason: reason, keep: keep, change: change, reopenedAt: now },
         previousSummary: [parent.title, "v" + parent.version + " · " + parent.stage, parent.purpose].filter(Boolean).join(" / "),
+        resultLabel: parent.resultLabel || "",
+        resultUrl: resultUrl,
         driveUrl: parent.driveUrl || state.driveFolderUrl
       };
 
@@ -1650,6 +1750,8 @@
             next: "",
             version: 1,
             steps: [],
+            resultUrl: normalizeUrl(document.getElementById("newResultUrl").value),
+            resultLabel: document.getElementById("newResultLabel").value.trim(),
             driveUrl: state.driveFolderUrl
           };
           copyText(buildPrompt(temp, target), target === "모두" ? "전체 AI" : target);
@@ -1665,6 +1767,8 @@
         const status = document.getElementById("newStatus").value;
         const now = nowText();
         const id = "collab-" + Date.now();
+        const newResultUrl = normalizeUrl(document.getElementById("newResultUrl").value);
+        const newResultLabel = document.getElementById("newResultLabel").value.trim();
         state.items.unshift({
           id: id,
           version: 1,
@@ -1686,6 +1790,8 @@
           artifacts: [],
           reopen: null,
           previousSummary: "",
+          resultLabel: newResultLabel,
+          resultUrl: newResultUrl,
           driveUrl: state.driveFolderUrl
         });
         state.updatedAt = now;
@@ -1695,6 +1801,8 @@
         document.getElementById("newStage").value = "";
         document.getElementById("newPurpose").value = "";
         document.getElementById("newDetail").value = "";
+        document.getElementById("newResultUrl").value = "";
+        document.getElementById("newResultLabel").value = "";
         el.newPanel.classList.remove("open");
         showToast("새 협업 항목을 추가했습니다.");
       });
@@ -1743,6 +1851,9 @@
 
       /* 리스트 위임 */
       el.list.addEventListener("click", function (e) {
+        /* 결과물 링크는 새 창으로 열고 드로어는 열지 않는다 */
+        if (e.target.closest("[data-result-link]")) return;
+
         const reopenBtn = e.target.closest("[data-reopen]");
         if (reopenBtn) { openReopenPanel(reopenBtn.getAttribute("data-reopen")); return; }
 

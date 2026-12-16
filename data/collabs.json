@@ -1,7 +1,7 @@
 {
   "driveFolderUrl": "https://drive.google.com/drive/folders/1EahBHQln0BkfgKE0NZrCEsX5JezoTnXZ",
   "driveFolderName": "20 AI 에이전트 > 05 AI 협업·대화기록",
-  "updatedAt": "2026-12-16 19:22",
+  "updatedAt": "2026-12-16 22:30",
   "collabs": [
     {
       "id": "tarot-ui-20261216",
@@ -31,6 +31,8 @@
       "artifacts": [],
       "reopen": null,
       "previousSummary": "",
+      "resultLabel": "글반장 오늘의 운세 — 타로 2탭·이미지 반영본",
+      "resultUrl": "https://newrangx.github.io/banjang/sample-fortune.html",
       "driveUrl": "https://drive.google.com/drive/folders/1EahBHQln0BkfgKE0NZrCEsX5JezoTnXZ"
     },
     {
@@ -61,6 +63,8 @@
       "artifacts": [],
       "reopen": null,
       "previousSummary": "",
+      "resultLabel": "뉴랑마켓 인사이트 대시보드",
+      "resultUrl": "https://newrangx.github.io/newrang-market-insight/",
       "driveUrl": "https://drive.google.com/drive/folders/1EahBHQln0BkfgKE0NZrCEsX5JezoTnXZ"
     },
     {
@@ -92,6 +96,8 @@
       "artifacts": [],
       "reopen": null,
       "previousSummary": "",
+      "resultLabel": "취업 에이전트 대시보드",
+      "resultUrl": "https://newrangx.github.io/job-agent-dashboard/",
       "driveUrl": "https://drive.google.com/drive/folders/1EahBHQln0BkfgKE0NZrCEsX5JezoTnXZ"
     },
     {
