@@ -1082,6 +1082,7 @@
     const state = {
       driveFolderUrl: DEFAULT_DRIVE_URL,
       updatedAt: "",
+      baseUpdatedAt: "",
       items: [],
       tagFilter: "전체",
       statusFilter: "전체",
@@ -1187,11 +1188,14 @@
 
       state.driveFolderUrl = base.driveFolderUrl || DEFAULT_DRIVE_URL;
       state.updatedAt = base.updatedAt || nowText();
+      state.baseUpdatedAt = base.updatedAt || "";
 
       let saved = null;
       try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null"); } catch (e) { saved = null; }
 
-      if (saved && Array.isArray(saved.items) && saved.items.length) {
+      /* 데이터 파일이 그 사이에 바뀌었으면 저장본보다 파일을 우선한다. */
+      const sameBase = saved && saved.baseUpdatedAt === state.baseUpdatedAt;
+      if (sameBase && Array.isArray(saved.items) && saved.items.length) {
         state.items = saved.items.map(normalize);
         state.updatedAt = saved.updatedAt || state.updatedAt;
       } else {
@@ -1203,7 +1207,7 @@
 
     function persist() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({ updatedAt: state.updatedAt, items: state.items }));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ updatedAt: state.updatedAt, baseUpdatedAt: state.baseUpdatedAt, items: state.items }));
       } catch (e) { /* 저장 실패는 무시 */ }
     }
 
