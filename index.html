@@ -974,6 +974,7 @@
             <option value="뉴랑 디자인">뉴랑 디자인</option>
             <option value="취업">취업</option>
             <option value="SNS·블로그">SNS·블로그</option>
+            <option value="AI·도구">AI·도구</option>
           </select>
         </div>
         <div class="form-group">
@@ -1089,6 +1090,7 @@
         <button type="button" class="filter-btn" data-tag="뉴랑 디자인">뉴랑 디자인</button>
         <button type="button" class="filter-btn" data-tag="취업">취업</button>
         <button type="button" class="filter-btn" data-tag="SNS·블로그">SNS·블로그</button>
+        <button type="button" class="filter-btn" data-tag="AI·도구">AI·도구</button>
       </div>
       <div class="control-right">
         <label class="status-select-wrap" for="statusFilterSelect">
@@ -1944,7 +1946,7 @@
         "- 요청: 지금(" + now + ") 기준으로 AI 협업 현황(data/collabs.json)을 최신 상태로 갱신해 주세요.",
         "",
         "[할 일]",
-        "1. 최근 2~3일간의 협업 진행 상황(글반장·뉴랑마켓·뉴랑 디자인·취업·SNS·블로그)을 드라이브 `20 AI 에이전트 > 05 AI 협업·대화기록`(" + drive + ")과 최근 대화 기록에서 확인합니다.",
+        "1. 최근 2~3일간의 협업 진행 상황(글반장·뉴랑마켓·뉴랑 디자인·취업·SNS·블로그·AI·도구)을 드라이브 `20 AI 에이전트 > 05 AI 협업·대화기록`(" + drive + ")과 최근 대화 기록에서 확인합니다.",
         "2. 실제 근거가 있는 항목만 반영합니다. 진행 중·대기·예정·완료 상태, 부제(stage), 진행 단계(steps), 다음 할 일(next), 기준일(updatedAt)을 갱신하고 새 협업은 collabs 배열에 추가합니다.",
         "3. 기존 항목의 id·version·rootId 구조는 유지하고, 완료된 항목은 지우지 말고 status를 \"완료\"로 둡니다.",
         "4. `data/collabs.json`만 수정해 작업 브랜치를 만들고 main 대상 Pull Request를 생성해 주세요. main에 직접 푸시하지 않습니다.",
