@@ -69,6 +69,7 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    [hidden] { display: none !important; }
 
     html, body {
       font-family: var(--font);
@@ -755,6 +756,98 @@
       padding: 1px 5px;
     }
 
+    /* ── 현황 업데이트 요청 버튼 · 모달 ─── */
+    .btn-update-req {
+      background: var(--surface);
+      color: var(--text-primary);
+      border: 1px solid var(--strong-outline);
+      font-weight: 700;
+    }
+    .btn-update-req:hover { background: var(--surface-sub); }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, .5);
+      z-index: 110; opacity: 0; pointer-events: none; transition: opacity .2s ease;
+    }
+    .modal-backdrop.open { opacity: 1; pointer-events: auto; }
+    .modal {
+      position: fixed; left: 50%; top: 50%; z-index: 120;
+      width: min(600px, calc(100vw - 32px)); max-height: min(86dvh, 780px);
+      transform: translate(-50%, -48%) scale(.98); opacity: 0; pointer-events: none;
+      transition: opacity .18s ease, transform .18s ease;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      display: flex; flex-direction: column;
+      box-shadow: 0 24px 48px rgba(15, 23, 42, .22);
+    }
+    .modal.open { opacity: 1; pointer-events: auto; transform: translate(-50%, -50%) scale(1); }
+    .modal-head {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+      padding: 18px 20px 14px; border-bottom: 1px solid var(--border);
+    }
+    .modal-head h2 { font-size: 19px; font-weight: 700; letter-spacing: -0.01em; }
+    .modal-sub { margin-top: 3px; font-size: 13.5px; color: var(--text-muted); }
+    .modal-body { padding: 16px 20px 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
+    .upd-desc { font-size: 14.5px; line-height: 1.6; color: var(--text-secondary); }
+    .upd-desc b { color: var(--text-primary); font-weight: 700; }
+    .upd-steps { display: flex; flex-direction: column; gap: 8px; }
+    .upd-step { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: var(--text-secondary); line-height: 1.5; }
+    .upd-step .num {
+      flex: none; width: 22px; height: 22px; border-radius: 50%;
+      border: 1px solid var(--border); display: grid; place-items: center;
+      font-size: 12px; font-weight: 700; color: var(--text-primary); background: var(--surface-sub);
+    }
+    .upd-step b { color: var(--text-primary); font-weight: 700; }
+    .upd-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .upd-tab {
+      min-height: 42px; padding: 0 12px; font-size: 13.5px; font-weight: 600;
+      background: var(--surface); border: 1px solid var(--border); color: var(--text-secondary);
+    }
+    .upd-tab.is-on { background: var(--surface-sub); color: var(--text-primary); border-color: var(--strong-outline); font-weight: 700; }
+    .upd-prompt {
+      margin: 0; padding: 12px 14px; background: var(--bg); border: 1px solid var(--border-light); border-radius: 6px;
+      font-family: var(--font); font-size: 13.5px; line-height: 1.6; color: var(--text-secondary);
+      white-space: pre-wrap; overflow-wrap: anywhere; max-height: 240px; overflow-y: auto;
+    }
+    .upd-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .upd-actions .thin { font-size: 13px; color: var(--text-muted); }
+    .modal-foot {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+      padding: 12px 20px; border-top: 1px solid var(--border);
+    }
+
+    /* ── 완료 섹션 (하단 모음 · 접기 · 숨김) ── */
+    .done-section { margin-top: 6px; border-top: 1px solid var(--border); }
+    .done-head {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 14px 8px; min-height: 56px; background: transparent; border: none; border-radius: 0;
+      text-align: left;
+    }
+    .done-head:hover { background: var(--surface); }
+    .done-title { display: inline-flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 700; color: var(--text-primary); }
+    .done-title .count { font-size: 13.5px; font-weight: 400; color: var(--text-muted); }
+    .done-toggle { font-size: 13.5px; font-weight: 600; color: var(--text-muted); white-space: nowrap; }
+    .done-body { padding-bottom: 6px; }
+    .done-body .collab-row { opacity: .92; }
+    .btn-clear {
+      min-height: 42px; padding: 0 12px; font-size: 14px; font-weight: 600;
+      color: var(--text-muted); background: var(--surface); border: 1px solid var(--border);
+    }
+    .btn-clear:hover { color: var(--text-primary); border-color: var(--strong-outline); background: var(--surface-sub); }
+    .btn-restore {
+      min-height: 42px; padding: 0 12px; font-size: 14px; font-weight: 700;
+      color: var(--text-primary); background: var(--surface); border: 1px solid var(--strong-outline);
+    }
+    .btn-restore:hover { background: var(--surface-sub); }
+
+    .hidden-done-bar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px;
+      margin-top: 10px; padding: 10px 12px; border: 1px solid var(--border-light); border-radius: 6px;
+      background: var(--surface); font-size: 13.5px; color: var(--text-muted);
+    }
+    .hidden-done-bar .btn-sm { min-height: 38px; }
+    .hidden-done-list { margin-top: 8px; }
+    .hidden-done-list .collab-row { opacity: .78; }
+
     /* ── 모바일 390px ───────────────────── */
     @media (max-width: 768px) {
       .container { padding: 14px 14px 64px; }
@@ -765,7 +858,7 @@
       .meta-count { width: 100%; }
       .meta-count::before { content: none; }
 
-      .header-actions { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; width: 100%; }
+      .header-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
       .header-actions > * { min-height: 48px; padding: 0 6px; font-size: 14.5px; white-space: nowrap; }
       .lbl-full { display: none; }
       .lbl-short { display: inline; }
@@ -824,6 +917,15 @@
       .drawer-header { padding: 12px 18px 14px; }
       .drawer-body { padding: 16px 18px 28px; }
       .drawer-controls-grid { grid-template-columns: 1fr; }
+
+      .modal {
+        left: 0; right: 0; top: auto; bottom: 0; width: 100%; max-height: 88dvh;
+        transform: translateY(102%); border-radius: 16px 16px 0 0;
+        border-left: none; border-right: none; border-bottom: none;
+      }
+      .modal.open { transform: translateY(0); }
+      .modal-body { padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
+      .modal-foot { padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -845,6 +947,7 @@
         </p>
       </div>
       <div class="header-actions">
+        <button type="button" id="updateReqBtn" class="btn-update-req"><span class="lbl-full">현황 업데이트 요청</span><span class="lbl-short">업데이트 요청</span></button>
         <a id="globalDriveLink" href="https://drive.google.com/drive/my-drive" target="_blank" rel="noopener noreferrer" class="drive-link-btn"><span class="lbl-full">드라이브 폴더 열기</span><span class="lbl-short">드라이브</span></a>
         <button type="button" id="toggleNewFormBtn" class="btn-primary"><span class="lbl-full">+ 새 협업 요청</span><span class="lbl-short">+ 새 협업</span></button>
         <button type="button" id="themeToggleBtn" aria-label="테마 전환">다크 모드</button>
@@ -1013,6 +1116,25 @@
 
     <ul id="collabList" class="collab-list"></ul>
 
+    <!-- 완료된 항목: 하단 모음 · 접기/펼치기 · 숨김(지우기) -->
+    <section id="doneSection" class="done-section" aria-label="완료된 항목" hidden>
+      <button type="button" id="doneToggleBtn" class="done-head" aria-expanded="false" aria-controls="doneBody">
+        <span class="done-title"><span class="badge st-done">완료</span> 완료된 항목 <span class="count" id="doneCount"></span></span>
+        <span class="done-toggle" id="doneToggleText">펼치기 ▾</span>
+      </button>
+      <div id="doneBody" class="done-body" hidden>
+        <ul id="doneList" class="collab-list"></ul>
+      </div>
+    </section>
+
+    <div id="hiddenDoneBar" class="hidden-done-bar" hidden>
+      <span id="hiddenDoneText"></span>
+      <div style="flex:1"></div>
+      <button type="button" class="btn-sm" id="hiddenDoneToggleBtn">보기</button>
+      <button type="button" class="btn-sm" id="hiddenDoneRestoreAllBtn">모두 되돌리기</button>
+    </div>
+    <ul id="hiddenDoneList" class="collab-list hidden-done-list" hidden></ul>
+
     <div class="page-foot">
       <span>데이터: <code>data/collabs.json</code> — 항목을 추가하면 화면에 바로 반영됩니다.</span>
     </div>
@@ -1103,6 +1225,7 @@
         </div>
         <div style="margin-top:10px;">
           <button type="button" id="drawerReopenBtn" class="btn-reopen" style="display:none;">이 건을 v2로 재개</button>
+          <button type="button" id="drawerHideBtn" class="btn-clear" style="display:none; margin-left:6px;">완료 항목 숨기기(화면에서 지우기)</button>
         </div>
       </div>
 
@@ -1120,6 +1243,35 @@
     </div>
   </aside>
 
+  <!-- 현황 업데이트 요청 모달 -->
+  <div id="updateModalBackdrop" class="modal-backdrop"></div>
+  <section id="updateModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="updateModalTitle" aria-hidden="true">
+    <div class="modal-head">
+      <div>
+        <h2 id="updateModalTitle">현황 업데이트 요청</h2>
+        <p class="modal-sub" id="updateModalSub"></p>
+      </div>
+      <button type="button" id="closeUpdateModalBtn" class="btn-sm">닫기</button>
+    </div>
+    <div class="modal-body">
+      <p class="upd-desc">정적 대시보드라 버튼만으로 자동 수집은 되지 않습니다. 아래 <b>요청 프롬프트를 복사</b>해 해당 AI에게 보내면, 조사·초안은 지과장·뮤대리가 PR로 올리고 피클은 <b>Merge 확인만</b> 합니다(사용량 절약).</p>
+      <div class="upd-steps">
+        <div class="upd-step"><span class="num">1</span><div><b>지과장(제미나이) · 뮤대리(뮤즈)</b><br><span>최근 협업 현황을 정리해 <code>data/collabs.json</code> 수정 PR 생성 (main 직접 푸시 금지)</span></div></div>
+        <div class="upd-step"><span class="num">2</span><div><b>피클</b><br><span>올라온 PR의 스키마·사실 확인 후 main에 Merge · 반영 확인</span></div></div>
+      </div>
+      <div class="upd-tabs" id="updateTargetTabs" role="tablist" aria-label="요청 대상">
+        <button type="button" class="upd-tab is-on" data-upd-target="gemini" role="tab" aria-selected="true">지과장(제미나이) — PR 생성</button>
+        <button type="button" class="upd-tab" data-upd-target="muse" role="tab" aria-selected="false">뮤대리(뮤즈) — PR 생성</button>
+        <button type="button" class="upd-tab" data-upd-target="pickle" role="tab" aria-selected="false">피클 — Merge 전용</button>
+      </div>
+      <pre class="upd-prompt" id="updatePromptPreview"></pre>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn-primary" id="copyUpdatePromptBtn">프롬프트 복사</button>
+      <span class="thin" id="updateNowText"></span>
+    </div>
+  </section>
+
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="https://newrangx.github.io/dsync.js?v=1"></script>
@@ -1127,6 +1279,7 @@
     const DEFAULT_DRIVE_URL = "https://drive.google.com/drive/folders/1EahBHQln0BkfgKE0NZrCEsX5JezoTnXZ";
     const STORAGE_KEY = "newrang_ai_collabs_v3";
     const THEME_KEY = "newrang_theme_v1";
+    const DONE_OPEN_KEY = "newrang_ai_collabs_done_open";
 
     const FALLBACK = {
       driveFolderUrl: DEFAULT_DRIVE_URL,
@@ -1159,7 +1312,10 @@
       statusFilter: "전체",
       query: "",
       activeId: null,
-      reopenFromId: null
+      reopenFromId: null,
+      doneOpen: false,
+      showHiddenDone: false,
+      updateTarget: "gemini"
     };
 
     const el = {
@@ -1174,7 +1330,18 @@
       updatedAt: document.getElementById("updatedAtText"),
       count: document.getElementById("countText"),
       newPanel: document.getElementById("newRequestPanel"),
-      reopenPanel: document.getElementById("reopenPanel")
+      reopenPanel: document.getElementById("reopenPanel"),
+      doneSection: document.getElementById("doneSection"),
+      doneBody: document.getElementById("doneBody"),
+      doneList: document.getElementById("doneList"),
+      doneCount: document.getElementById("doneCount"),
+      doneToggleBtn: document.getElementById("doneToggleBtn"),
+      doneToggleText: document.getElementById("doneToggleText"),
+      hiddenDoneBar: document.getElementById("hiddenDoneBar"),
+      hiddenDoneText: document.getElementById("hiddenDoneText"),
+      hiddenDoneToggleBtn: document.getElementById("hiddenDoneToggleBtn"),
+      hiddenDoneRestoreAllBtn: document.getElementById("hiddenDoneRestoreAllBtn"),
+      hiddenDoneList: document.getElementById("hiddenDoneList")
     };
 
     const STATUS_LIST = ["진행 중", "대기·예정", "완료"];
@@ -1239,7 +1406,8 @@
         previousSummary: c.previousSummary || "",
         resultLabel: c.resultLabel || "",
         resultUrl: normalizeUrl(c.resultUrl),
-        driveUrl: c.driveUrl || DEFAULT_DRIVE_URL
+        driveUrl: c.driveUrl || DEFAULT_DRIVE_URL,
+        hidden: !!c.hidden
       };
     }
 
@@ -1354,8 +1522,13 @@
     function renderMeta() {
       el.updatedAt.textContent = "기준일 " + stampText(state.updatedAt);
       const counts = { "진행 중": 0, "대기·예정": 0, "완료": 0 };
-      state.items.forEach(function (i) { if (counts[i.status] !== undefined) counts[i.status] += 1; });
-      el.count.textContent = "전체 " + state.items.length + "건 · 진행 중 " + counts["진행 중"] + " · 대기·예정 " + counts["대기·예정"] + " · 완료 " + counts["완료"];
+      let total = 0, hiddenN = 0;
+      state.items.forEach(function (i) {
+        if (i.hidden) { hiddenN += 1; return; }
+        total += 1;
+        if (counts[i.status] !== undefined) counts[i.status] += 1;
+      });
+      el.count.textContent = "전체 " + total + "건 · 진행 중 " + counts["진행 중"] + " · 대기·예정 " + counts["대기·예정"] + " · 완료 " + counts["완료"] + (hiddenN ? " · 숨김 " + hiddenN : "");
     }
 
     /* ── 배지 ───────────────────────────── */
@@ -1409,62 +1582,111 @@
       return item.stage || "-";
     }
 
+    function matchesFilter(item, q) {
+      if (state.tagFilter !== "전체" && item.tag !== state.tagFilter) return false;
+      if (state.statusFilter !== "전체" && item.status !== state.statusFilter) return false;
+      if (!q) return true;
+      const hay = [item.title, item.tag, item.stage, item.purpose, item.detail, item.next, item.pm, item.resultLabel, item.resultUrl,
+        (item.steps || []).map(function (s) { return s.who + " " + s.what; }).join(" ")].join(" ").toLowerCase();
+      return hay.indexOf(q) !== -1;
+    }
+
+    function statusRank(status) {
+      if (status === "진행 중") return 0;
+      if (status === "대기·예정") return 1;
+      return 2;
+    }
+
+    function rowHtml(item, hiddenView) {
+      const reopenBtn = (item.status === "완료" && !item.hidden)
+        ? '<button type="button" class="btn-reopen" data-reopen="' + esc(item.id) + '">이 건을 v2로 재개</button>'
+        : "";
+      const hideBtn = (!item.hidden && item.status === "완료")
+        ? '<button type="button" class="btn-clear" data-hide-id="' + esc(item.id) + '">지우기</button>'
+        : "";
+      const restoreBtn = hiddenView
+        ? '<button type="button" class="btn-restore" data-restore-id="' + esc(item.id) + '">되돌리기</button>'
+        : "";
+      return '' +
+        '<li class="collab-row" data-id="' + esc(item.id) + '">' +
+          '<div class="col-meta">' +
+            '<span class="badge ' + statusClass(item.status) + '">' + esc(item.status) + '</span>' +
+            '<span class="tag-label">#' + esc(item.tag) + '</span>' +
+            chainBadge(item) +
+          '</div>' +
+          '<div class="col-main" data-open-id="' + esc(item.id) + '">' +
+            '<div class="item-title">' + esc(item.title) + versionChip(item) + '</div>' +
+            '<div class="item-stage">' + esc(item.stage) + '</div>' +
+            (item.resultUrl
+              ? '<div class="result-link-line"><a class="result-link-inline" href="' + esc(item.resultUrl) + '" target="_blank" rel="noopener noreferrer" data-result-link="1" title="' + esc(item.resultUrl) + '">결과물 바로가기 <span aria-hidden="true">↗</span></a></div>'
+              : "") +
+            relayHtml(item) +
+            '<div class="row-quick-actions">' +
+              '<button type="button" class="btn-sm" data-row-dispatch="피클" data-id="' + esc(item.id) + '">피클에게</button>' +
+              '<button type="button" class="btn-sm" data-row-dispatch="제미나이" data-id="' + esc(item.id) + '">제미나이에게</button>' +
+              '<button type="button" class="btn-sm" data-row-dispatch="뮤즈" data-id="' + esc(item.id) + '">뮤즈에게</button>' +
+              '<button type="button" class="btn-sm" data-row-dispatch="챗GPT" data-id="' + esc(item.id) + '">챗GPT에게</button>' +
+              '<button type="button" class="btn-sm btn-strong-outline" data-row-dispatch="모두" data-id="' + esc(item.id) + '">모두에게 전파</button>' +
+              reopenBtn + hideBtn + restoreBtn +
+            '</div>' +
+          '</div>' +
+          '<div class="col-pm">' +
+            '<span class="pm-badge ' + pmClass(item.pm) + '">' + esc(item.pm) + '</span>' +
+            '<select class="pm-select" aria-label="' + esc(item.title) + ' PM 변경" data-pm-change="' + esc(item.id) + '">' +
+              ['제미나이 PM', '뮤즈 PM', '피클 PM'].map(function (p) {
+                return '<option value="' + p + '"' + (item.pm === p ? ' selected' : '') + '>' + p + '</option>';
+              }).join("") +
+            '</select>' +
+          '</div>' +
+          '<div class="col-date">' + esc(item.updatedAt || item.date) + '</div>' +
+        '</li>';
+    }
+
     function renderList() {
       const q = state.query.trim().toLowerCase();
-      const items = state.items.filter(function (item) {
-        if (state.tagFilter !== "전체" && item.tag !== state.tagFilter) return false;
-        if (state.statusFilter !== "전체" && item.status !== state.statusFilter) return false;
-        if (!q) return true;
-        const hay = [item.title, item.tag, item.stage, item.purpose, item.detail, item.next, item.pm, item.resultLabel, item.resultUrl,
-          (item.steps || []).map(function (s) { return s.who + " " + s.what; }).join(" ")].join(" ").toLowerCase();
-        return hay.indexOf(q) !== -1;
+      const matched = state.items.filter(function (item) { return matchesFilter(item, q); });
+      const visible = matched.filter(function (item) { return !item.hidden; });
+      const active = visible.filter(function (item) { return item.status !== "완료"; });
+      const done = visible.filter(function (item) { return item.status === "완료"; });
+      const hidden = matched.filter(function (item) { return item.hidden; });
+
+      active.sort(function (a, b) {
+        return (statusRank(a.status) - statusRank(b.status)) || String(itemStamp(b)).localeCompare(String(itemStamp(a)));
       });
+      done.sort(function (a, b) { return String(itemStamp(b)).localeCompare(String(itemStamp(a))); });
+      hidden.sort(function (a, b) { return String(itemStamp(b)).localeCompare(String(itemStamp(a))); });
 
       renderMeta();
 
-      if (!items.length) {
-        el.list.innerHTML = '<li class="empty-state">조건에 맞는 협업 건이 없습니다.</li>';
-        return;
-      }
+      el.list.innerHTML = active.length
+        ? active.map(function (item) { return rowHtml(item, false); }).join("")
+        : '<li class="empty-state">' + (state.statusFilter === "완료" ? "완료된 항목은 아래 ‘완료된 항목’에 모아 두었습니다." : "조건에 맞는 진행·예정 협업 건이 없습니다.") + '</li>';
 
-      el.list.innerHTML = items.map(function (item) {
-        const reopenBtn = item.status === "완료"
-          ? '<button type="button" class="btn-reopen" data-reopen="' + esc(item.id) + '">이 건을 v2로 재개</button>'
+      /* 완료 섹션: 하단 모음 + 접기/펼치기 */
+      const doneOpen = state.doneOpen;
+      el.doneSection.hidden = (done.length === 0 && hidden.length === 0);
+      el.doneCount.textContent = "(" + done.length + "건)";
+      el.doneBody.hidden = !doneOpen;
+      el.doneToggleBtn.setAttribute("aria-expanded", doneOpen ? "true" : "false");
+      el.doneToggleText.textContent = doneOpen ? "접기 ▴" : "펼치기 ▾";
+      el.doneList.innerHTML = done.length
+        ? done.map(function (item) { return rowHtml(item, false); }).join("")
+        : '<li class="empty-state">표시할 완료 항목이 없습니다.</li>';
+
+      /* 숨긴 완료 항목: 되돌리기 */
+      el.hiddenDoneBar.hidden = hidden.length === 0;
+      if (hidden.length) {
+        el.hiddenDoneText.textContent = "숨긴 항목 " + hidden.length + "건 — 화면에서 지운 항목입니다.";
+        el.hiddenDoneToggleBtn.textContent = state.showHiddenDone ? "숨기기" : "보기";
+        el.hiddenDoneList.hidden = !state.showHiddenDone;
+        el.hiddenDoneList.innerHTML = state.showHiddenDone
+          ? hidden.map(function (item) { return rowHtml(item, true); }).join("")
           : "";
-        return '' +
-          '<li class="collab-row" data-id="' + esc(item.id) + '">' +
-            '<div class="col-meta">' +
-              '<span class="badge ' + statusClass(item.status) + '">' + esc(item.status) + '</span>' +
-              '<span class="tag-label">#' + esc(item.tag) + '</span>' +
-              chainBadge(item) +
-            '</div>' +
-            '<div class="col-main" data-open-id="' + esc(item.id) + '">' +
-              '<div class="item-title">' + esc(item.title) + versionChip(item) + '</div>' +
-              '<div class="item-stage">' + esc(item.stage) + '</div>' +
-              (item.resultUrl
-                ? '<div class="result-link-line"><a class="result-link-inline" href="' + esc(item.resultUrl) + '" target="_blank" rel="noopener noreferrer" data-result-link="1" title="' + esc(item.resultUrl) + '">결과물 바로가기 <span aria-hidden="true">↗</span></a></div>'
-                : "") +
-              relayHtml(item) +
-              '<div class="row-quick-actions">' +
-                '<button type="button" class="btn-sm" data-row-dispatch="피클" data-id="' + esc(item.id) + '">피클에게</button>' +
-                '<button type="button" class="btn-sm" data-row-dispatch="제미나이" data-id="' + esc(item.id) + '">제미나이에게</button>' +
-                '<button type="button" class="btn-sm" data-row-dispatch="뮤즈" data-id="' + esc(item.id) + '">뮤즈에게</button>' +
-                '<button type="button" class="btn-sm" data-row-dispatch="챗GPT" data-id="' + esc(item.id) + '">챗GPT에게</button>' +
-                '<button type="button" class="btn-sm btn-strong-outline" data-row-dispatch="모두" data-id="' + esc(item.id) + '">모두에게 전파</button>' +
-                reopenBtn +
-              '</div>' +
-            '</div>' +
-            '<div class="col-pm">' +
-              '<span class="pm-badge ' + pmClass(item.pm) + '">' + esc(item.pm) + '</span>' +
-              '<select class="pm-select" aria-label="' + esc(item.title) + ' PM 변경" data-pm-change="' + esc(item.id) + '">' +
-                ['제미나이 PM', '뮤즈 PM', '피클 PM'].map(function (p) {
-                  return '<option value="' + p + '"' + (item.pm === p ? ' selected' : '') + '>' + p + '</option>';
-                }).join("") +
-              '</select>' +
-            '</div>' +
-            '<div class="col-date">' + esc(item.updatedAt || item.date) + '</div>' +
-          '</li>';
-      }).join("");
+      } else {
+        state.showHiddenDone = false;
+        el.hiddenDoneList.hidden = true;
+        el.hiddenDoneList.innerHTML = "";
+      }
     }
 
     /* ── 프롬프트 ───────────────────────── */
@@ -1647,6 +1869,20 @@
         reopenBtn.removeAttribute("data-target");
       }
 
+      const hideBtn = document.getElementById("drawerHideBtn");
+      if (item.hidden) {
+        hideBtn.style.display = "";
+        hideBtn.textContent = "숨김 해제(목록으로 되돌리기)";
+        hideBtn.setAttribute("data-hide-mode", "restore");
+      } else if (item.status === "완료") {
+        hideBtn.style.display = "";
+        hideBtn.textContent = "완료 항목 숨기기(화면에서 지우기)";
+        hideBtn.setAttribute("data-hide-mode", "hide");
+      } else {
+        hideBtn.style.display = "none";
+        hideBtn.removeAttribute("data-hide-mode");
+      }
+
       el.drawer.scrollTop = 0;
       el.drawerBody.scrollTop = 0;
       el.drawer.classList.add("open");
@@ -1662,6 +1898,88 @@
       el.drawer.style.transform = "";
       el.backdrop.style.opacity = "";
       document.body.style.overflow = "";
+    }
+
+    /* ── 완료 항목 숨김(지우기) · 되돌리기 ── */
+    function hideItem(id) {
+      const item = findItem(id);
+      if (!item) return;
+      item.hidden = true;
+      item.updatedAt = nowText();
+      touch();
+      renderList();
+      closeDrawer();
+      showToast("완료 항목을 숨겼습니다. 아래 ‘숨긴 항목 보기’에서 되돌릴 수 있습니다.");
+    }
+    function restoreHidden(id) {
+      const item = findItem(id);
+      if (!item) return;
+      item.hidden = false;
+      item.updatedAt = nowText();
+      touch();
+      renderList();
+      showToast("숨긴 항목을 되돌렸습니다.");
+    }
+
+    /* ── 현황 업데이트 요청 프롬프트 (수동 트리거) ── */
+    function buildUpdatePrompt(target) {
+      const now = nowText();
+      const drive = state.driveFolderUrl || DEFAULT_DRIVE_URL;
+      if (target === "pickle") {
+        return [
+          "[AI 협업 현황 Merge 요청 — 피클 전용 · " + now + " 기준]",
+          "- 저장소: newrangx/ai-collab-dashboard (GitHub Pages main /)",
+          "- 지과장(제미나이) 또는 뮤대리(뮤즈)가 올린 열린 PR을 확인해 주세요.",
+          "",
+          "1. PR의 data/collabs.json 변경이 스키마(id·version·rootId·tag·status·pm·stage·purpose·detail·next·steps·resultUrl·driveUrl)와 사실관계에 맞는지 확인합니다.",
+          "2. 문제가 없으면 main에 Merge하고 GitHub Pages 반영(1분 안팎)을 확인합니다. 수정이 필요하면 PR에 코멘트만 남깁니다.",
+          "3. 피클은 직접 조사·작성하지 않고 Merge와 확인만 합니다(피클 사용량 최소).",
+          "4. Merge 후 갱신된 기준일(updatedAt)과 반영된 항목을 한 줄로 보고합니다."
+        ].join("\n");
+      }
+      const who = target === "muse" ? "뮤대리(뮤즈)" : "지과장(제미나이)";
+      return [
+        "[AI 협업 현황 업데이트 요청 — " + now + " 기준]",
+        "- 저장소: newrangx/ai-collab-dashboard (GitHub Pages main /, 데이터 파일 data/collabs.json)",
+        "- 요청: 지금(" + now + ") 기준으로 AI 협업 현황(data/collabs.json)을 최신 상태로 갱신해 주세요.",
+        "",
+        "[할 일]",
+        "1. 최근 2~3일간의 협업 진행 상황(글반장·뉴랑마켓·뉴랑 디자인·취업·SNS·블로그)을 드라이브 `20 AI 에이전트 > 05 AI 협업·대화기록`(" + drive + ")과 최근 대화 기록에서 확인합니다.",
+        "2. 실제 근거가 있는 항목만 반영합니다. 진행 중·대기·예정·완료 상태, 부제(stage), 진행 단계(steps), 다음 할 일(next), 기준일(updatedAt)을 갱신하고 새 협업은 collabs 배열에 추가합니다.",
+        "3. 기존 항목의 id·version·rootId 구조는 유지하고, 완료된 항목은 지우지 말고 status를 \"완료\"로 둡니다.",
+        "4. `data/collabs.json`만 수정해 작업 브랜치를 만들고 main 대상 Pull Request를 생성해 주세요. main에 직접 푸시하지 않습니다.",
+        "5. PR 본문에 바뀐 항목(제목·상태 변경·새 항목)을 3줄 이내로 요약합니다.",
+        "",
+        "[역할 원칙]",
+        "- 조사·정리는 " + who + "가 맡고, 피클은 PR 확인 후 Merge만 합니다(피클 사용량 절약).",
+        "- 중간 파일은 드라이브에 6개월(180일) 보관 후 정리합니다."
+      ].join("\n");
+    }
+
+    function renderUpdatePrompt() {
+      document.getElementById("updatePromptPreview").textContent = buildUpdatePrompt(state.updateTarget);
+      document.querySelectorAll("#updateTargetTabs .upd-tab").forEach(function (b) {
+        const on = b.getAttribute("data-upd-target") === state.updateTarget;
+        b.classList.toggle("is-on", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      document.getElementById("updateNowText").textContent = "기준일 " + stampText(state.updatedAt) + " · 지금 " + nowText();
+    }
+
+    function openUpdateModal() {
+      renderUpdatePrompt();
+      document.getElementById("updateModalBackdrop").classList.add("open");
+      const m = document.getElementById("updateModal");
+      m.classList.add("open");
+      m.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+    function closeUpdateModal() {
+      document.getElementById("updateModalBackdrop").classList.remove("open");
+      const m = document.getElementById("updateModal");
+      m.classList.remove("open");
+      m.setAttribute("aria-hidden", "true");
+      if (!el.drawer.classList.contains("open")) document.body.style.overflow = "";
     }
 
     /* ── 완료 건 재개 ───────────────────── */
@@ -1872,6 +2190,49 @@
         if (id) openReopenPanel(id);
       });
 
+      document.getElementById("drawerHideBtn").addEventListener("click", function () {
+        const id = state.activeId;
+        if (!id) return;
+        const mode = this.getAttribute("data-hide-mode");
+        if (mode === "restore") restoreHidden(id);
+        else if (mode === "hide") hideItem(id);
+      });
+
+      /* 완료 섹션 접기/펼치기 · 숨긴 항목 보기/되돌리기 */
+      document.getElementById("doneToggleBtn").addEventListener("click", function () {
+        state.doneOpen = !state.doneOpen;
+        try { localStorage.setItem(DONE_OPEN_KEY, state.doneOpen ? "1" : "0"); } catch (e) {}
+        renderList();
+      });
+      el.hiddenDoneToggleBtn.addEventListener("click", function () {
+        state.showHiddenDone = !state.showHiddenDone;
+        renderList();
+      });
+      el.hiddenDoneRestoreAllBtn.addEventListener("click", function () {
+        let n = 0;
+        state.items.forEach(function (it) {
+          if (it.hidden) { it.hidden = false; it.updatedAt = nowText(); n += 1; }
+        });
+        if (!n) return;
+        touch();
+        renderList();
+        showToast("숨긴 항목 " + n + "건을 되돌렸습니다.");
+      });
+
+      /* 수동 현황 업데이트 요청 모달 */
+      document.getElementById("updateReqBtn").addEventListener("click", openUpdateModal);
+      document.getElementById("closeUpdateModalBtn").addEventListener("click", closeUpdateModal);
+      document.getElementById("updateModalBackdrop").addEventListener("click", closeUpdateModal);
+      document.getElementById("updateTargetTabs").addEventListener("click", function (e) {
+        const tab = e.target.closest("[data-upd-target]");
+        if (!tab) return;
+        state.updateTarget = tab.getAttribute("data-upd-target");
+        renderUpdatePrompt();
+      });
+      document.getElementById("copyUpdatePromptBtn").addEventListener("click", function () {
+        copyText(buildUpdatePrompt(state.updateTarget), "업데이트 요청");
+      });
+
       /* 태그 칩 */
       document.getElementById("tagFilterGroup").addEventListener("click", function (e) {
         const btn = e.target.closest("[data-tag]");
@@ -1885,6 +2246,7 @@
       /* 상태 셀렉트 */
       el.statusSelect.addEventListener("change", function () {
         state.statusFilter = this.value;
+        if (this.value === "완료") state.doneOpen = true;
         renderList();
       });
 
@@ -1904,37 +2266,48 @@
         copyText(JSON.stringify(payload, null, 2), "collabs.json");
       });
 
-      /* 리스트 위임 */
-      el.list.addEventListener("click", function (e) {
-        /* 결과물 링크는 새 창으로 열고 드로어는 열지 않는다 */
-        if (e.target.closest("[data-result-link]")) return;
+      /* 리스트 위임 (진행 · 완료 · 숨김 목록 공통) */
+      function bindListEvents(root) {
+        root.addEventListener("click", function (e) {
+          /* 결과물 링크는 새 창으로 열고 드로어는 열지 않는다 */
+          if (e.target.closest("[data-result-link]")) return;
 
-        const reopenBtn = e.target.closest("[data-reopen]");
-        if (reopenBtn) { openReopenPanel(reopenBtn.getAttribute("data-reopen")); return; }
+          const hideBtn = e.target.closest("[data-hide-id]");
+          if (hideBtn) { hideItem(hideBtn.getAttribute("data-hide-id")); return; }
 
-        const dispatchBtn = e.target.closest("[data-row-dispatch]");
-        if (dispatchBtn) {
-          const item = findItem(dispatchBtn.getAttribute("data-id"));
-          const target = dispatchBtn.getAttribute("data-row-dispatch");
-          if (item) copyText(buildPrompt(item, target), target === "모두" ? "전체 AI" : target);
-          return;
-        }
+          const restoreBtn = e.target.closest("[data-restore-id]");
+          if (restoreBtn) { restoreHidden(restoreBtn.getAttribute("data-restore-id")); return; }
 
-        const openTarget = e.target.closest("[data-open-id]");
-        if (openTarget) openDrawer(openTarget.getAttribute("data-open-id"));
-      });
+          const reopenBtn = e.target.closest("[data-reopen]");
+          if (reopenBtn) { openReopenPanel(reopenBtn.getAttribute("data-reopen")); return; }
 
-      el.list.addEventListener("change", function (e) {
-        const sel = e.target.closest("[data-pm-change]");
-        if (!sel) return;
-        const item = findItem(sel.getAttribute("data-pm-change"));
-        if (!item) return;
-        item.pm = sel.value;
-        item.updatedAt = nowText();
-        touch();
-        renderList();
-        showToast("PM을 " + item.pm + "으로 바꿨습니다.");
-      });
+          const dispatchBtn = e.target.closest("[data-row-dispatch]");
+          if (dispatchBtn) {
+            const item = findItem(dispatchBtn.getAttribute("data-id"));
+            const target = dispatchBtn.getAttribute("data-row-dispatch");
+            if (item) copyText(buildPrompt(item, target), target === "모두" ? "전체 AI" : target);
+            return;
+          }
+
+          const openTarget = e.target.closest("[data-open-id]");
+          if (openTarget) openDrawer(openTarget.getAttribute("data-open-id"));
+        });
+
+        root.addEventListener("change", function (e) {
+          const sel = e.target.closest("[data-pm-change]");
+          if (!sel) return;
+          const item = findItem(sel.getAttribute("data-pm-change"));
+          if (!item) return;
+          item.pm = sel.value;
+          item.updatedAt = nowText();
+          touch();
+          renderList();
+          showToast("PM을 " + item.pm + "으로 바꿨습니다.");
+        });
+      }
+      bindListEvents(el.list);
+      bindListEvents(el.doneList);
+      bindListEvents(el.hiddenDoneList);
 
       /* 드로어 내부 */
       document.getElementById("drawerPmSelect").addEventListener("change", function () {
@@ -1981,7 +2354,8 @@
       el.backdrop.addEventListener("click", closeDrawer);
       document.addEventListener("keydown", function (e) {
         if (e.key !== "Escape") return;
-        if (el.drawer.classList.contains("open")) closeDrawer();
+        if (document.getElementById("updateModal").classList.contains("open")) closeUpdateModal();
+        else if (el.drawer.classList.contains("open")) closeDrawer();
         else if (el.reopenPanel.classList.contains("open")) closeReopenPanel();
       });
 
@@ -2082,6 +2456,7 @@
         document.documentElement.classList.add("dark");
         document.getElementById("themeToggleBtn").textContent = "라이트 모드";
       }
+      try { state.doneOpen = localStorage.getItem(DONE_OPEN_KEY) === "1"; } catch (e) {}
       await loadData();
       bindEvents();
       renderList();
