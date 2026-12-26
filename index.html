@@ -928,6 +928,148 @@
       .modal-foot { padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
     }
 
+    /* ══════════ 상단 탭: 협업 현황 / 자동화 설계 ══════════ */
+    .view-tabs {
+      display: flex;
+      gap: 4px;
+      margin-top: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .view-tab {
+      border: 1px solid transparent;
+      border-bottom: none;
+      background: transparent;
+      border-radius: 8px 8px 0 0;
+      min-height: 46px;
+      padding: 0 18px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: -1px;
+      white-space: nowrap;
+    }
+    .view-tab:hover { background: var(--surface-sub); color: var(--text-primary); }
+    .view-tab.is-on {
+      background: var(--surface);
+      border-color: var(--border);
+      border-bottom-color: var(--surface);
+      color: var(--text-primary);
+    }
+    .vt-count { font-size: 12px; font-weight: 600; color: var(--text-muted); margin-left: 5px; }
+    body[data-view="automation"] .collab-only { display: none !important; }
+
+    /* ══════════ 자동화 설계 탭 ══════════ */
+    .auto-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 4px 16px;
+      padding: 16px 0 10px;
+    }
+    .auto-source { font-size: 13.5px; color: var(--text-muted); font-weight: 600; }
+    .auto-banner {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 10px 14px;
+      border: 1px solid #E8C36A;
+      background: #FDF6E3;
+      color: #7A4E00;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+    .auto-banner .ab-mark { flex: 0 0 auto; font-weight: 700; }
+    html.dark .auto-banner { background: #3A2C0B; border-color: #7A5B14; color: #FDE68A; }
+    .auto-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .auto-stat { padding: 12px 14px; border-right: 1px solid var(--border-light); min-width: 0; }
+    .auto-stat:last-child { border-right: none; }
+    .auto-stat .k { display: block; font-size: 12.5px; color: var(--text-muted); font-weight: 600; }
+    .auto-stat .v { display: block; font-size: 20px; font-weight: 700; margin-top: 2px; letter-spacing: -0.01em; }
+    .auto-stat .v.is-unknown { font-size: 16px; font-weight: 700; color: var(--text-secondary); }
+    .auto-stat .sub { display: block; font-size: 12px; color: var(--text-muted); margin-top: 2px; line-height: 1.45; }
+
+    .auto-list { list-style: none; display: flex; flex-direction: column; }
+    .auto-card { padding: 16px 2px 18px; border-bottom: 1px solid var(--border-light); }
+    .auto-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+    .pr-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 34px; padding: 2px 7px; border-radius: 6px;
+      font-size: 12.5px; font-weight: 700; border: 1px solid;
+    }
+    .pr-p1 { background: #FDE7E7; color: #991B1B; border-color: #F3B4B4; }
+    .pr-p2 { background: #FEF0D5; color: #92400E; border-color: #F3D08A; }
+    .pr-p3 { background: #E9EDF2; color: #334155; border-color: #CBD5E1; }
+    html.dark .pr-p1 { background: #4A1A1A; color: #FCA5A5; border-color: #7F2B2B; }
+    html.dark .pr-p2 { background: #47320F; color: #FCD34D; border-color: #7A5B14; }
+    html.dark .pr-p3 { background: #273449; color: #CBD5E1; border-color: #3A4A60; }
+    .owner-chip {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 2px 9px; border-radius: 999px; border: 1px solid;
+      font-size: 12.5px; font-weight: 600;
+    }
+    .oc-gemini { background: var(--pm-gemini-bg); color: var(--pm-gemini-fg); border-color: transparent; }
+    .oc-muse { background: var(--pm-muse-bg); color: var(--pm-muse-fg); border-color: transparent; }
+    .oc-pickle { background: var(--pm-pickle-bg); color: var(--pm-pickle-fg); border-color: transparent; }
+    .auto-area { font-size: 12.5px; color: var(--text-secondary); border: 1px solid var(--border-light); border-radius: 999px; padding: 2px 9px; font-weight: 600; }
+    .auto-name { font-size: 17.5px; font-weight: 700; letter-spacing: -0.01em; margin: 0; }
+    .auto-status { margin-left: auto; }
+    .auto-status .badge { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 700; border: 1px solid transparent; white-space: nowrap; }
+    .as-applied { background: #DCFCE7; color: #166534; }
+    .as-review { background: #FEF3C7; color: #92400E; }
+    .as-proposal { background: #E2E8F0; color: #334155; }
+    html.dark .as-applied { background: #14532D; color: #86EFAC; }
+    html.dark .as-review { background: #78350F; color: #FDE68A; }
+    html.dark .as-proposal { background: #334155; color: #CBD5E1; }
+
+    .auto-meta {
+      display: grid;
+      grid-template-columns: 132px minmax(0, 1fr);
+      gap: 6px 14px;
+      margin-top: 10px;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .auto-meta dt { font-size: 12.5px; font-weight: 600; color: var(--text-muted); padding-top: 1px; white-space: nowrap; }
+    .auto-meta dd { color: var(--text-primary); min-width: 0; overflow-wrap: anywhere; }
+    .auto-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+    .auto-flow .af-part { font-weight: 500; }
+    .auto-flow .af-arrow { color: var(--text-muted); font-weight: 600; }
+    .auto-checks { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+    .auto-check { font-size: 12.5px; padding: 2px 8px; border-radius: 999px; background: var(--surface-sub); border: 1px solid var(--border-light); color: var(--text-secondary); }
+    .auto-unknown { color: var(--text-muted); font-weight: 600; }
+    .auto-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+    .auto-actions .btn-sm { min-height: 42px; }
+    .auto-trigger-note { font-size: 12px; color: var(--text-muted); }
+
+    .auto-more { margin-top: 14px; border-top: 1px solid var(--border-light); padding-top: 12px; }
+    .auto-more summary { cursor: pointer; font-size: 15px; font-weight: 700; padding: 4px 0; list-style: none; display: flex; align-items: center; gap: 6px; }
+    .auto-more summary::-webkit-details-marker { display: none; }
+    .auto-more summary::before { content: "▸"; color: var(--text-muted); font-size: 13px; }
+    .auto-more[open] summary::before { content: "▾"; }
+    .am-count { font-size: 12.5px; font-weight: 600; color: var(--text-muted); }
+    .am-list { margin: 8px 0 0 4px; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--text-secondary); line-height: 1.55; }
+
+    @media (max-width: 768px) {
+      .view-tab { padding: 0 14px; font-size: 15px; flex: 1 1 0; justify-content: center; text-align: center; }
+      .auto-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .auto-stat:nth-child(2) { border-right: none; }
+      .auto-stat:nth-child(-n+2) { border-bottom: 1px solid var(--border-light); }
+      .auto-meta { grid-template-columns: 1fr; gap: 2px 0; }
+      .auto-meta dt { margin-top: 8px; white-space: normal; }
+      .auto-meta dt:first-child { margin-top: 0; }
+      .auto-status { margin-left: 0; }
+      .auto-name { flex: 1 1 100%; order: 5; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .drawer, .drawer-backdrop, .toast { transition: none; }
     }
@@ -947,12 +1089,20 @@
         </p>
       </div>
       <div class="header-actions">
-        <button type="button" id="updateReqBtn" class="btn-update-req"><span class="lbl-full">현황 업데이트 요청</span><span class="lbl-short">업데이트 요청</span></button>
-        <a id="globalDriveLink" href="https://drive.google.com/drive/my-drive" target="_blank" rel="noopener noreferrer" class="drive-link-btn"><span class="lbl-full">드라이브 폴더 열기</span><span class="lbl-short">드라이브</span></a>
-        <button type="button" id="toggleNewFormBtn" class="btn-primary"><span class="lbl-full">+ 새 협업 요청</span><span class="lbl-short">+ 새 협업</span></button>
+        <button type="button" id="updateReqBtn" class="btn-update-req collab-only"><span class="lbl-full">현황 업데이트 요청</span><span class="lbl-short">업데이트 요청</span></button>
+        <a id="globalDriveLink" href="https://drive.google.com/drive/my-drive" target="_blank" rel="noopener noreferrer" class="drive-link-btn collab-only"><span class="lbl-full">드라이브 폴더 열기</span><span class="lbl-short">드라이브</span></a>
+        <button type="button" id="toggleNewFormBtn" class="btn-primary collab-only"><span class="lbl-full">+ 새 협업 요청</span><span class="lbl-short">+ 새 협업</span></button>
         <button type="button" id="themeToggleBtn" aria-label="테마 전환">다크 모드</button>
       </div>
     </header>
+
+    <!-- 상단 탭 전환: 협업 현황 / 자동화 설계 -->
+    <nav class="view-tabs" role="tablist" aria-label="대시보드 구분">
+      <button type="button" class="view-tab is-on" role="tab" id="viewTabCollab" data-view="collab" aria-selected="true" aria-controls="viewCollab">협업 현황</button>
+      <button type="button" class="view-tab" role="tab" id="viewTabAuto" data-view="automation" aria-selected="false" aria-controls="viewAutomation">자동화 설계<span class="vt-count" id="autoTabCount"></span></button>
+    </nav>
+
+    <div id="viewCollab" role="tabpanel" aria-labelledby="viewTabCollab">
 
     <!-- 새 협업 요청 -->
     <section id="newRequestPanel" class="panel" aria-label="새 협업 요청 등록">
@@ -1140,6 +1290,50 @@
     <div class="page-foot">
       <span>데이터: <code>data/collabs.json</code> — 항목을 추가하면 화면에 바로 반영됩니다.</span>
     </div>
+    </div><!-- /viewCollab -->
+
+    <!-- ===== 자동화 설계 탭 ===== -->
+    <div id="viewAutomation" role="tabpanel" aria-labelledby="viewTabAuto" hidden>
+      <div class="auto-top">
+        <p class="auto-source" id="autoSource">출처: 뮤대리 2026-12-26 (지과장 설계안 회수 대기)</p>
+        <span class="auto-source" id="autoMetaRight"></span>
+      </div>
+      <div class="auto-banner" id="autoBanner" role="note"></div>
+      <div class="auto-stats" id="autoStats" aria-label="자동화 요약"></div>
+
+      <section class="controls-section" aria-label="자동화 필터">
+        <div class="pill-group" id="autoPrioGroup" role="group" aria-label="우선순위 필터"></div>
+        <div class="control-right">
+          <label class="status-select-wrap" for="autoOwnerSelect">
+            <span class="k">담당</span>
+            <select id="autoOwnerSelect" class="status-select" aria-label="담당 AI 필터"></select>
+          </label>
+          <label class="status-select-wrap" for="autoStatusSelect">
+            <span class="k">상태</span>
+            <select id="autoStatusSelect" class="status-select" aria-label="상태 필터"></select>
+          </label>
+          <div class="search-box">
+            <input type="search" id="autoSearch" placeholder="자동화명·주기·검수 항목 검색" aria-label="자동화 검색" />
+          </div>
+        </div>
+      </section>
+
+      <ul id="autoList" class="auto-list"></ul>
+      <p class="panel-note" id="autoEmpty" hidden>조건에 맞는 자동화가 없습니다.</p>
+
+      <details class="auto-more">
+        <summary>미확인·결정 필요 항목 <span class="am-count" id="autoUncCount"></span></summary>
+        <ul id="autoUnconfirmed" class="am-list"></ul>
+      </details>
+      <details class="auto-more">
+        <summary>운영 규칙 <span class="am-count" id="autoRuleCount"></span></summary>
+        <ol id="autoRules" class="am-list"></ol>
+      </details>
+
+      <div class="page-foot">
+        <span>데이터: <code>data/automations.json</code> — 실행 로그·승인 대기·절감 시간은 실측 전까지 <code>null</code>(미확인)로 둡니다.</span>
+      </div>
+    </div><!-- /viewAutomation -->
   </div>
 
   <!-- 상세 드로어 -->
@@ -2453,6 +2647,199 @@
       });
     }
 
+    /* ============================================================
+       자동화 설계 탭 — data/automations.json (뮤대리 2026-12-26 설계안)
+       ============================================================ */
+    const AUTO_PRIO = ["P1", "P2", "P3"];
+    const AUTO_STATUS = ["적용됨", "검토 대기", "제안"];
+    const AUTO_OWNER = ["지과장", "뮤대리", "피클"];
+    const AUTO_STATE = { priority: "all", owner: "all", status: "all", query: "", doc: null, loaded: false };
+
+    function ownerClass(name) {
+      if (name === "피클") return "oc-pickle";
+      if (name === "뮤대리" || name === "뮤즈") return "oc-muse";
+      return "oc-gemini";
+    }
+    function autoStatusClass(s) {
+      if (s === "적용됨") return "as-applied";
+      if (s === "검토 대기") return "as-review";
+      return "as-proposal";
+    }
+    function triggerLabel(t) {
+      if (t === "event") return "이벤트·요청 시";
+      if (t === "schedule+event") return "정기 + 요청 시";
+      return "정기 실행";
+    }
+
+    async function loadAutomations() {
+      try {
+        const res = await fetch("data/automations.json", { cache: "no-store" });
+        if (res.ok) {
+          const json = await res.json();
+          if (json && Array.isArray(json.automations)) {
+            AUTO_STATE.doc = json;
+            AUTO_STATE.loaded = true;
+            renderAutomation();
+            return;
+          }
+        }
+        throw new Error("automations.json 형식 오류");
+      } catch (e) {
+        AUTO_STATE.loaded = false;
+        document.getElementById("autoList").innerHTML = '<li class="auto-card"><p class="auto-source">자동화 데이터(data/automations.json)를 불러오지 못했습니다. 잠시 후 새로고침해 주세요.</p></li>';
+      }
+    }
+
+    function autoCounts(doc) {
+      const list = doc.automations || [];
+      const prio = { all: list.length };
+      AUTO_PRIO.forEach(function (p) { prio[p] = list.filter(function (a) { return a.priority === p; }).length; });
+      const owner = { all: list.length };
+      AUTO_OWNER.forEach(function (o) { owner[o] = list.filter(function (a) { return a.owner_ai === o; }).length; });
+      owner["기타"] = list.filter(function (a) { return AUTO_OWNER.indexOf(a.owner_ai) < 0; }).length;
+      const status = { all: list.length };
+      AUTO_STATUS.forEach(function (s) { status[s] = list.filter(function (a) { return a.status === s; }).length; });
+      return { prio: prio, owner: owner, status: status, total: list.length };
+    }
+
+    function renderAutomation() {
+      const doc = AUTO_STATE.doc;
+      if (!doc) return;
+      const meta = doc.meta || {};
+      const list = doc.automations || [];
+      const c = autoCounts(doc);
+
+      document.getElementById("autoTabCount").textContent = "(" + c.total + ")";
+      document.getElementById("autoSource").textContent = meta.sourceLabel || "출처: 뮤대리 2026-12-26 (지과장 설계안 회수 대기)";
+      document.getElementById("autoMetaRight").textContent = "설계일 " + (meta.designDate || "2026-12-26") + " · " + (meta.statusNote || "");
+
+      const alerts = meta.alerts || [];
+      const banner = document.getElementById("autoBanner");
+      if (alerts.length) {
+        banner.hidden = false;
+        banner.innerHTML = '<span class="ab-mark" aria-hidden="true">!</span><span>' + alerts.map(function (a) { return esc(a.text); }).join(" · ") + '</span>';
+        banner.title = alerts.map(function (a) { return a.detail || a.text; }).join("\n");
+      } else {
+        banner.hidden = true;
+      }
+
+      const sm = meta.summary || {};
+      const stat = [
+        { k: "설계안 자동화", v: c.total + "건", sub: "P1 " + c.prio.P1 + " · P2 " + c.prio.P2 + " · P3 " + c.prio.P3 },
+        { k: "담당 AI", v: "지 " + (c.owner["지과장"] || 0) + " · 뮤 " + (c.owner["뮤대리"] || 0) + " · 피 " + (c.owner["피클"] || 0), sub: "지과장 · 뮤대리 · 피클", isCount: true },
+        { k: "적용 상태", v: "적용됨 " + (c.status["적용됨"] || 0), sub: "검토 대기 " + (c.status["검토 대기"] || 0) + " · 제안 " + (c.status["제안"] || 0) },
+        { k: "오늘 실행 · 절감 시간", v: "미확인", sub: "실행 로그 " + (doc.runs ? doc.runs.length : 0) + "건 · 실측 전 null", unknown: (sm.today_due == null && sm.time_saved_minutes == null) }
+      ];
+      document.getElementById("autoStats").innerHTML = stat.map(function (s) {
+        return '<div class="auto-stat"><span class="k">' + esc(s.k) + '</span><span class="v' + (s.unknown ? " is-unknown" : "") + '">' + esc(s.v) + '</span><span class="sub">' + esc(s.sub) + '</span></div>';
+      }).join("");
+
+      document.getElementById("autoPrioGroup").innerHTML = ["all"].concat(AUTO_PRIO).map(function (p) {
+        const label = p === "all" ? "전체" : p + " (" + (p === "P1" ? "지금 바로" : p === "P2" ? "다음 단계" : "조건 충족 시") + ")";
+        return '<button type="button" class="filter-btn' + (AUTO_STATE.priority === p ? " active" : "") + '" data-auto-prio="' + p + '">' + esc(label) + ' ' + (c.prio[p] || 0) + '</button>';
+      }).join("");
+
+      document.getElementById("autoOwnerSelect").innerHTML = '<option value="all">전체 (' + c.total + ')</option>' + AUTO_OWNER.map(function (o) {
+        return '<option value="' + esc(o) + '">' + esc(o) + ' (' + (c.owner[o] || 0) + ')</option>';
+      }).join("");
+      document.getElementById("autoOwnerSelect").value = AUTO_STATE.owner;
+
+      document.getElementById("autoStatusSelect").innerHTML = '<option value="all">전체 (' + c.total + ')</option>' + AUTO_STATUS.map(function (s) {
+        return '<option value="' + esc(s) + '">' + esc(s) + ' (' + (c.status[s] || 0) + ')</option>';
+      }).join("");
+      document.getElementById("autoStatusSelect").value = AUTO_STATE.status;
+
+      const unc = meta.unconfirmed || [];
+      document.getElementById("autoUncCount").textContent = "(" + unc.length + ")";
+      document.getElementById("autoUnconfirmed").innerHTML = unc.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join("");
+      const rules = meta.rules || [];
+      document.getElementById("autoRuleCount").textContent = "(" + rules.length + ")";
+      document.getElementById("autoRules").innerHTML = rules.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join("");
+
+      const q = AUTO_STATE.query.trim().toLowerCase();
+      const shown = list.filter(function (a) {
+        if (AUTO_STATE.priority !== "all" && a.priority !== AUTO_STATE.priority) return false;
+        if (AUTO_STATE.owner !== "all" && a.owner_ai !== AUTO_STATE.owner) return false;
+        if (AUTO_STATE.status !== "all" && a.status !== AUTO_STATE.status) return false;
+        if (q) {
+          const hay = [a.name, a.area, a.owner_ai, a.owner_text, a.schedule, a.input, a.process, a.output, a.approval_required, a.time_saved_label, (a.checks || []).join(" ")].join(" ").toLowerCase();
+          if (hay.indexOf(q) < 0) return false;
+        }
+        return true;
+      });
+
+      const listEl = document.getElementById("autoList");
+      document.getElementById("autoEmpty").hidden = shown.length > 0;
+      listEl.innerHTML = shown.map(function (a) {
+        const saved = a.time_saved_minutes == null
+          ? '<span class="auto-unknown">실측 시간 미확인</span> · 설계안 정성 표기: ' + esc(a.time_saved_label || "미확인")
+          : esc(a.time_saved_minutes + "분") + " · " + esc(a.time_saved_label || "");
+        const lastRun = a.last_run_at == null ? '<span class="auto-unknown">미확인</span>' : esc(a.last_run_at);
+        const nextRun = a.next_run_at == null ? '<span class="auto-unknown">미확인</span>' : esc(a.next_run_at);
+        return '<li class="auto-card" data-auto-id="' + esc(a.id) + '">' +
+          '<div class="auto-head">' +
+            '<span class="pr-badge pr-' + esc(String(a.priority).toLowerCase()) + '">' + esc(a.priority) + '</span>' +
+            '<span class="owner-chip ' + ownerClass(a.owner_ai) + '">' + esc(a.owner_ai) + '</span>' +
+            '<span class="auto-area">' + esc(a.area) + '</span>' +
+            '<h3 class="auto-name">' + esc(a.name) + '</h3>' +
+            '<span class="auto-status"><span class="badge ' + autoStatusClass(a.status) + '">' + esc(a.status) + '</span></span>' +
+          '</div>' +
+          '<dl class="auto-meta">' +
+            '<dt>담당</dt><dd>' + esc(a.owner_text || a.owner_ai) + '</dd>' +
+            '<dt>주기·트리거</dt><dd>' + esc(a.schedule) + ' <span class="auto-trigger-note">(' + esc(triggerLabel(a.trigger_type)) + ')</span></dd>' +
+            '<dt>입력 → 처리 → 산출물</dt><dd><span class="auto-flow"><span class="af-part">' + esc(a.input) + '</span><span class="af-arrow">→</span><span class="af-part">' + esc(a.process) + '</span><span class="af-arrow">→</span><span class="af-part">' + esc(a.output) + '</span></span></dd>' +
+            '<dt>사람 승인</dt><dd>' + esc(a.approval_required || "미확인") + '</dd>' +
+            '<dt>피클 절감</dt><dd>' + saved + '</dd>' +
+            '<dt>실패 검수</dt><dd><span class="auto-checks">' + (a.checks || []).map(function (x) { return '<span class="auto-check">' + esc(x) + '</span>'; }).join("") + '</span></dd>' +
+            '<dt>실행 기록</dt><dd>마지막 실행 ' + lastRun + ' · 다음 실행 ' + nextRun + (a.applied_confirmed ? "" : " · 적용 확인 전") + '</dd>' +
+          '</dl>' +
+          '<div class="auto-actions">' +
+            '<button type="button" class="btn-sm" data-auto-copy="' + esc(a.id) + '">수동 실행 요청 복사</button>' +
+            '<span class="auto-trigger-note">담당 AI에게 보낼 요청 문안을 클립보드에 복사합니다.</span>' +
+          '</div>' +
+        '</li>';
+      }).join("");
+    }
+
+    function bindAutomationEvents() {
+      document.getElementById("autoPrioGroup").addEventListener("click", function (e) {
+        const b = e.target.closest("[data-auto-prio]");
+        if (!b) return;
+        AUTO_STATE.priority = b.getAttribute("data-auto-prio");
+        renderAutomation();
+      });
+      document.getElementById("autoOwnerSelect").addEventListener("change", function () {
+        AUTO_STATE.owner = this.value; renderAutomation();
+      });
+      document.getElementById("autoStatusSelect").addEventListener("change", function () {
+        AUTO_STATE.status = this.value; renderAutomation();
+      });
+      document.getElementById("autoSearch").addEventListener("input", function () {
+        AUTO_STATE.query = this.value; renderAutomation();
+      });
+      document.getElementById("autoList").addEventListener("click", function (e) {
+        const b = e.target.closest("[data-auto-copy]");
+        if (!b || !AUTO_STATE.doc) return;
+        const a = (AUTO_STATE.doc.automations || []).filter(function (x) { return x.id === b.getAttribute("data-auto-copy"); })[0];
+        if (!a) return;
+        copyText(a.manual_request_template || ("[수동 실행 요청] " + a.name), "실행 요청 문안");
+      });
+    }
+
+    function setView(view) {
+      const v = view === "automation" ? "automation" : "collab";
+      document.body.setAttribute("data-view", v);
+      document.querySelectorAll(".view-tab").forEach(function (b) {
+        const on = b.getAttribute("data-view") === v;
+        b.classList.toggle("is-on", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      document.getElementById("viewCollab").hidden = v !== "collab";
+      document.getElementById("viewAutomation").hidden = v !== "automation";
+      try { localStorage.setItem("newrang_ai_collabs_view", v); } catch (e) {}
+      if (v === "automation" && !AUTO_STATE.loaded) loadAutomations();
+    }
+
     async function init() {
       if (localStorage.getItem(THEME_KEY) === "dark") {
         document.documentElement.classList.add("dark");
@@ -2461,8 +2848,17 @@
       try { state.doneOpen = localStorage.getItem(DONE_OPEN_KEY) === "1"; } catch (e) {}
       await loadData();
       bindEvents();
+      bindAutomationEvents();
+      document.querySelectorAll(".view-tab").forEach(function (b) {
+        b.addEventListener("click", function () { setView(b.getAttribute("data-view")); });
+      });
       renderList();
       initSync();
+      /* 자동화 데이터는 미리 받아 두어 탭 배지·요약을 즉시 표시한다. */
+      loadAutomations();
+      let savedView = "collab";
+      try { savedView = localStorage.getItem("newrang_ai_collabs_view") || "collab"; } catch (e) {}
+      setView(savedView === "automation" ? "automation" : "collab");
     }
 
     init();
