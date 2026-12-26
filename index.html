@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>AI 협업 현황 — 뉴랑 워크스페이스</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23334155'/%3E%3Ctext x='32' y='45' font-size='30' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%23fff'%3E%ED%98%91%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <style>
@@ -1058,6 +1059,33 @@
     .am-count { font-size: 12.5px; font-weight: 600; color: var(--text-muted); }
     .am-list { margin: 8px 0 0 4px; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--text-secondary); line-height: 1.55; }
 
+    /* 출처 배지 · 지과장 원안 · 자기평가/안전장치 (2026-12-26 뮤대리+지과장 통합) */
+    .src-chip {
+      display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px;
+      font-size: 12px; font-weight: 600; border: 1px solid var(--border-light);
+      background: var(--surface-sub); color: var(--text-secondary); white-space: nowrap;
+    }
+    .src-chip.src-both { border-color: #B8C4D6; background: #EEF2F7; color: #334155; }
+    .src-chip.src-ji { border-color: #BFD8C4; background: #EDF6EF; color: #1F5130; }
+    html.dark .src-chip.src-both { background: #2A3648; border-color: #44546B; color: #CBD5E1; }
+    html.dark .src-chip.src-ji { background: #1F3A2A; border-color: #33604A; color: #A7E3BC; }
+    .auto-ji { margin-top: 10px; border-top: 1px dashed var(--border-light); padding-top: 8px; }
+    .auto-ji summary { cursor: pointer; font-size: 13.5px; font-weight: 600; color: var(--text-secondary); list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .auto-ji summary::-webkit-details-marker { display: none; }
+    .auto-ji summary::before { content: "▸"; color: var(--text-muted); font-size: 12px; }
+    .auto-ji[open] summary::before { content: "▾"; }
+    .auto-ji .auto-meta { margin-top: 8px; background: var(--surface-sub); border-radius: 8px; padding: 10px 12px; }
+    .auto-ji .auto-check { background: var(--surface); }
+    .ji-body { margin-top: 8px; }
+    .ji-h { font-size: 14px; font-weight: 700; margin: 14px 0 4px; }
+    .ji-merge, .ji-prop { font-size: 14px; color: var(--text-primary); line-height: 1.6; margin: 6px 0 0; }
+    .ji-guards { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
+    .ji-guard { border: 1px solid var(--border-light); border-radius: 8px; padding: 10px 12px; background: var(--surface-sub); }
+    .jg-top { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+    .jg-no { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; background: var(--surface); border: 1px solid var(--border); font-size: 12px; font-weight: 700; color: var(--text-secondary); flex: 0 0 auto; }
+    .jg-row { margin: 6px 0 0; font-size: 13.5px; line-height: 1.55; color: var(--text-secondary); }
+    .jg-k { display: inline-block; min-width: 46px; font-weight: 600; color: var(--text-muted); margin-right: 6px; }
+
     @media (max-width: 768px) {
       .view-tab { padding: 0 14px; font-size: 15px; flex: 1 1 0; justify-content: center; text-align: center; }
       .auto-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1295,7 +1323,7 @@
     <!-- ===== 자동화 설계 탭 ===== -->
     <div id="viewAutomation" role="tabpanel" aria-labelledby="viewTabAuto" hidden>
       <div class="auto-top">
-        <p class="auto-source" id="autoSource">출처: 뮤대리 2026-12-26 (지과장 설계안 회수 대기)</p>
+        <p class="auto-source" id="autoSource">출처: 뮤대리 + 지과장 2026-12-26 통합</p>
         <span class="auto-source" id="autoMetaRight"></span>
       </div>
       <div class="auto-banner" id="autoBanner" role="note"></div>
@@ -1304,6 +1332,10 @@
       <section class="controls-section" aria-label="자동화 필터">
         <div class="pill-group" id="autoPrioGroup" role="group" aria-label="우선순위 필터"></div>
         <div class="control-right">
+          <label class="status-select-wrap" for="autoSourceSelect">
+            <span class="k">출처</span>
+            <select id="autoSourceSelect" class="status-select" aria-label="출처 필터"></select>
+          </label>
           <label class="status-select-wrap" for="autoOwnerSelect">
             <span class="k">담당</span>
             <select id="autoOwnerSelect" class="status-select" aria-label="담당 AI 필터"></select>
@@ -1329,9 +1361,13 @@
         <summary>운영 규칙 <span class="am-count" id="autoRuleCount"></span></summary>
         <ol id="autoRules" class="am-list"></ol>
       </details>
+      <details class="auto-more" id="jiMore">
+        <summary>지과장 자기평가 · 안전장치 · 통합 제안 <span class="am-count" id="jiGuardCount"></span></summary>
+        <div id="jiGuardBody" class="ji-body"></div>
+      </details>
 
       <div class="page-foot">
-        <span>데이터: <code>data/automations.json</code> — 실행 로그·승인 대기·절감 시간은 실측 전까지 <code>null</code>(미확인)로 둡니다.</span>
+        <span>데이터: <code>data/automations.json</code> — 출처: 뮤대리 + 지과장 2026-12-26 통합(겹침 8건은 합치지 않고 카드에 양쪽 원안 병기) · 실행 로그·승인 대기·절감 시간은 실측 전까지 <code>null</code>(미확인)로 둡니다.</span>
       </div>
     </div><!-- /viewAutomation -->
   </div>
@@ -2648,12 +2684,65 @@
     }
 
     /* ============================================================
-       자동화 설계 탭 — data/automations.json (뮤대리 2026-12-26 설계안)
+       자동화 설계 탭 — data/automations.json (뮤대리 + 지과장 2026-12-26 통합)
        ============================================================ */
     const AUTO_PRIO = ["P1", "P2", "P3"];
     const AUTO_STATUS = ["적용됨", "검토 대기", "제안"];
     const AUTO_OWNER = ["지과장", "뮤대리", "피클"];
-    const AUTO_STATE = { priority: "all", owner: "all", status: "all", query: "", doc: null, loaded: false };
+    const AUTO_SOURCE_OPTS = [["all", "전체"], ["both", "뮤대리 + 지과장"], ["뮤대리", "뮤대리만"], ["지과장", "지과장만"]];
+    const AUTO_STATE = { priority: "all", owner: "all", status: "all", source: "all", query: "", doc: null, loaded: false };
+
+    function sourceChip(a) {
+      if (a.source === "both") return '<span class="src-chip src-both">뮤대리 + 지과장</span>';
+      if (a.source === "지과장") return '<span class="src-chip src-ji">지과장 단독</span>';
+      return '<span class="src-chip src-muse">뮤대리</span>';
+    }
+    function sourceLine(a) {
+      if (a.source === "both") return '뮤대리 §2 · 지과장 ' + (a.ji && a.ji.id ? a.ji.id : '') + ' — 양쪽 제안, 합치지 않고 지과장 원안을 아래에 병기';
+      if (a.source === "지과장") return '지과장 2026-12-26 설계안 §2' + (a.ji && a.ji.id ? ' ' + a.ji.id : '') + ' — 지과장 단독 제안';
+      return '뮤대리 2026-12-26 설계안 §2 — 뮤대리 단독 제안';
+    }
+    function jiDetailHTML(a) {
+      const j = a.ji;
+      if (a.source !== "both" || !j) return '';
+      return '<details class="auto-ji">' +
+        '<summary>지과장 원안 ' + esc(j.id) + ' 보기 — 주기·산출물·예상 절감·검수 체크</summary>' +
+        '<dl class="auto-meta">' +
+          '<dt>지과장 원안</dt><dd>' + esc(j.name) + '</dd>' +
+          '<dt>담당</dt><dd>' + esc(j.owner || "미확인") + '</dd>' +
+          '<dt>주기·트리거</dt><dd>' + esc(j.schedule || "미확인") + '</dd>' +
+          '<dt>입력 → 처리 → 산출물</dt><dd><span class="auto-flow"><span class="af-part">' + esc(j.input || "미확인") + '</span><span class="af-arrow">→</span><span class="af-part">' + esc(j.process || "미확인") + '</span><span class="af-arrow">→</span><span class="af-part">' + esc(j.output || "미확인") + '</span></span></dd>' +
+          '<dt>사람 승인</dt><dd>' + esc(j.approval || "미확인") + '</dd>' +
+          '<dt>예상 절감</dt><dd>' + esc(j.estimate || "미확인") + ' <span class="auto-unknown">· 실측 아님(time_saved_minutes null)</span></dd>' +
+          '<dt>실패 검수</dt><dd><span class="auto-checks">' + (j.checks || []).map(function (x) { return '<span class="auto-check">' + esc(x) + '</span>'; }).join("") + '</span></dd>' +
+          '<dt>뮤대리안과 차이</dt><dd>' + esc(j.diff || "미확인") + '</dd>' +
+        '</dl>' +
+      '</details>';
+    }
+    function renderJiSection(meta) {
+      const sec = document.getElementById("jiMore");
+      const ji = meta.ji;
+      if (!sec) return;
+      if (!ji) { sec.hidden = true; return; }
+      sec.hidden = false;
+      const st = ji.strengths || [];
+      const g = ji.guardrails || [];
+      document.getElementById("jiGuardCount").textContent = "(안전장치 " + g.length + " · 강점 " + st.length + ")";
+      const prop = ji.dashboardProposal;
+      document.getElementById("jiGuardBody").innerHTML =
+        (ji.mergeNote ? '<p class="ji-merge">' + esc(ji.mergeNote) + '</p>' : '') +
+        '<h4 class="ji-h">지과장이 확실히 잘하는 자동화 (강점)</h4>' +
+        '<ol class="am-list">' + st.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join("") + '</ol>' +
+        '<h4 class="ji-h">피해야 할 약점 · 필수 안전장치 (Guardrails)</h4>' +
+        '<div class="ji-guards">' + g.map(function (x, i) {
+          return '<div class="ji-guard"><div class="jg-top"><span class="jg-no">' + (i + 1) + '</span><b>' + esc(x.weakness) + '</b></div>' +
+            '<p class="jg-row"><span class="jg-k">원인</span>' + esc(x.cause) + '</p>' +
+            '<p class="jg-row"><span class="jg-k">안전장치</span>' + esc(x.rule) + '</p></div>';
+        }).join("") + '</div>' +
+        (prop ? '<h4 class="ji-h">통합 대시보드 제안 — 하이브리드 단계적 접근</h4>' +
+          '<p class="ji-prop">' + esc(prop.summary || "") + '</p>' +
+          '<p class="panel-note" style="margin-top:6px">' + esc(prop.note || "") + '</p>' : '');
+    }
 
     function ownerClass(name) {
       if (name === "피클") return "oc-pickle";
@@ -2699,7 +2788,9 @@
       owner["기타"] = list.filter(function (a) { return AUTO_OWNER.indexOf(a.owner_ai) < 0; }).length;
       const status = { all: list.length };
       AUTO_STATUS.forEach(function (s) { status[s] = list.filter(function (a) { return a.status === s; }).length; });
-      return { prio: prio, owner: owner, status: status, total: list.length };
+      const source = { all: list.length };
+      ["both", "뮤대리", "지과장"].forEach(function (s) { source[s] = list.filter(function (a) { return a.source === s; }).length; });
+      return { prio: prio, owner: owner, status: status, source: source, total: list.length };
     }
 
     function renderAutomation() {
@@ -2710,7 +2801,7 @@
       const c = autoCounts(doc);
 
       document.getElementById("autoTabCount").textContent = "(" + c.total + ")";
-      document.getElementById("autoSource").textContent = meta.sourceLabel || "출처: 뮤대리 2026-12-26 (지과장 설계안 회수 대기)";
+      document.getElementById("autoSource").textContent = meta.sourceLabel || "출처: 뮤대리 + 지과장 2026-12-26 통합";
       document.getElementById("autoMetaRight").textContent = "설계일 " + (meta.designDate || "2026-12-26") + " · " + (meta.statusNote || "");
 
       const alerts = meta.alerts || [];
@@ -2724,8 +2815,9 @@
       }
 
       const sm = meta.summary || {};
+      const sc = meta.sourceCounts;
       const stat = [
-        { k: "설계안 자동화", v: c.total + "건", sub: "P1 " + c.prio.P1 + " · P2 " + c.prio.P2 + " · P3 " + c.prio.P3 },
+        { k: "설계안 자동화", v: c.total + "건", sub: "P1 " + c.prio.P1 + " · P2 " + c.prio.P2 + " · P3 " + c.prio.P3 + (sc ? " · 뮤 " + sc.muse.total + " + 지 " + sc.ji.total + " (겹침 " + sc.overlap + "건 병기 · 지 단독 " + sc.jiOnly + "건)" : "") },
         { k: "담당 AI", v: "지 " + (c.owner["지과장"] || 0) + " · 뮤 " + (c.owner["뮤대리"] || 0) + " · 피 " + (c.owner["피클"] || 0), sub: "지과장 · 뮤대리 · 피클", isCount: true },
         { k: "적용 상태", v: "적용됨 " + (c.status["적용됨"] || 0), sub: "검토 대기 " + (c.status["검토 대기"] || 0) + " · 제안 " + (c.status["제안"] || 0) },
         { k: "오늘 실행 · 절감 시간", v: "미확인", sub: "실행 로그 " + (doc.runs ? doc.runs.length : 0) + "건 · 실측 전 null", unknown: (sm.today_due == null && sm.time_saved_minutes == null) }
@@ -2749,20 +2841,28 @@
       }).join("");
       document.getElementById("autoStatusSelect").value = AUTO_STATE.status;
 
+      document.getElementById("autoSourceSelect").innerHTML = AUTO_SOURCE_OPTS.map(function (o) {
+        return '<option value="' + esc(o[0]) + '">' + esc(o[1]) + ' (' + (c.source[o[0]] || 0) + ')</option>';
+      }).join("");
+      document.getElementById("autoSourceSelect").value = AUTO_STATE.source;
+
       const unc = meta.unconfirmed || [];
       document.getElementById("autoUncCount").textContent = "(" + unc.length + ")";
       document.getElementById("autoUnconfirmed").innerHTML = unc.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join("");
       const rules = meta.rules || [];
       document.getElementById("autoRuleCount").textContent = "(" + rules.length + ")";
       document.getElementById("autoRules").innerHTML = rules.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join("");
+      renderJiSection(meta);
 
       const q = AUTO_STATE.query.trim().toLowerCase();
       const shown = list.filter(function (a) {
         if (AUTO_STATE.priority !== "all" && a.priority !== AUTO_STATE.priority) return false;
         if (AUTO_STATE.owner !== "all" && a.owner_ai !== AUTO_STATE.owner) return false;
         if (AUTO_STATE.status !== "all" && a.status !== AUTO_STATE.status) return false;
+        if (AUTO_STATE.source !== "all" && a.source !== AUTO_STATE.source) return false;
         if (q) {
-          const hay = [a.name, a.area, a.owner_ai, a.owner_text, a.schedule, a.input, a.process, a.output, a.approval_required, a.time_saved_label, (a.checks || []).join(" ")].join(" ").toLowerCase();
+          const j = a.ji || {};
+          const hay = [a.name, a.area, a.owner_ai, a.owner_text, a.schedule, a.input, a.process, a.output, a.approval_required, a.time_saved_label, (a.checks || []).join(" "), a.source, (a.ji_ref || ""), j.name, j.diff, j.schedule, j.owner, (j.checks || []).join(" ")].join(" ").toLowerCase();
           if (hay.indexOf(q) < 0) return false;
         }
         return true;
@@ -2781,10 +2881,12 @@
             '<span class="pr-badge pr-' + esc(String(a.priority).toLowerCase()) + '">' + esc(a.priority) + '</span>' +
             '<span class="owner-chip ' + ownerClass(a.owner_ai) + '">' + esc(a.owner_ai) + '</span>' +
             '<span class="auto-area">' + esc(a.area) + '</span>' +
+            sourceChip(a) +
             '<h3 class="auto-name">' + esc(a.name) + '</h3>' +
             '<span class="auto-status"><span class="badge ' + autoStatusClass(a.status) + '">' + esc(a.status) + '</span></span>' +
           '</div>' +
           '<dl class="auto-meta">' +
+            '<dt>출처</dt><dd>' + esc(sourceLine(a)) + (a.related_note ? ' <span class="auto-trigger-note">· ' + esc(a.related_note) + '</span>' : '') + '</dd>' +
             '<dt>담당</dt><dd>' + esc(a.owner_text || a.owner_ai) + '</dd>' +
             '<dt>주기·트리거</dt><dd>' + esc(a.schedule) + ' <span class="auto-trigger-note">(' + esc(triggerLabel(a.trigger_type)) + ')</span></dd>' +
             '<dt>입력 → 처리 → 산출물</dt><dd><span class="auto-flow"><span class="af-part">' + esc(a.input) + '</span><span class="af-arrow">→</span><span class="af-part">' + esc(a.process) + '</span><span class="af-arrow">→</span><span class="af-part">' + esc(a.output) + '</span></span></dd>' +
@@ -2793,6 +2895,7 @@
             '<dt>실패 검수</dt><dd><span class="auto-checks">' + (a.checks || []).map(function (x) { return '<span class="auto-check">' + esc(x) + '</span>'; }).join("") + '</span></dd>' +
             '<dt>실행 기록</dt><dd>마지막 실행 ' + lastRun + ' · 다음 실행 ' + nextRun + (a.applied_confirmed ? "" : " · 적용 확인 전") + '</dd>' +
           '</dl>' +
+          jiDetailHTML(a) +
           '<div class="auto-actions">' +
             '<button type="button" class="btn-sm" data-auto-copy="' + esc(a.id) + '">수동 실행 요청 복사</button>' +
             '<span class="auto-trigger-note">담당 AI에게 보낼 요청 문안을 클립보드에 복사합니다.</span>' +
@@ -2813,6 +2916,9 @@
       });
       document.getElementById("autoStatusSelect").addEventListener("change", function () {
         AUTO_STATE.status = this.value; renderAutomation();
+      });
+      document.getElementById("autoSourceSelect").addEventListener("change", function () {
+        AUTO_STATE.source = this.value; renderAutomation();
       });
       document.getElementById("autoSearch").addEventListener("input", function () {
         AUTO_STATE.query = this.value; renderAutomation();
